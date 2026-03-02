@@ -1,0 +1,61 @@
+.boot { height: 100%; }
+.shell { display: grid; grid-template-columns: 224px minmax(0, 1fr); height: 100%; }
+.side { display: flex; flex-direction: column; min-height: 0; padding: var(--s4) var(--s2) var(--s2); background: var(--side); border-inline-end: 1px solid var(--line); }
+[data-platform="macos"] .side { padding-top: 46px; }
+.brand { display: flex; align-items: center; gap: var(--s2); padding: 0 var(--s2) var(--s4); font: 700 var(--head) / 1 var(--face); font-stretch: 112%; letter-spacing: -0.01em; }
+.brand .logo { color: var(--good); }
+.side nav { display: grid; gap: 1px; }
+.nav { display: flex; align-items: center; gap: var(--s2); min-height: 32px; padding: 0 var(--s2); border-radius: var(--r2); min-width: 0; }
+.nav .icon { color: var(--dim); }
+.nav-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav[aria-current="page"] { background: var(--press); font-weight: 600; }
+.nav[aria-current="page"] .icon { color: inherit; }
+@media (hover: hover) { .nav:not([aria-current="page"]):hover { background: var(--hover); } }
+.nav:focus-visible { outline-offset: -2px; }
+.badge { min-width: 19px; padding: 0 5px; border-radius: 10px; background: var(--bad); color: var(--on-bad); font-size: var(--micro); font-weight: 600; line-height: 19px; text-align: center; font-variant-numeric: tabular-nums; }
+.side-folders { margin-top: var(--s5); overflow-y: auto; flex: 0 1 auto; align-content: start; }
+.side-folders h2 { padding: 0 var(--s2) 6px; font: 600 var(--small) / 1.3 var(--sans); color: var(--dim); }
+.nav.add { color: var(--dim); }
+
+.jobs { margin-top: auto; padding: var(--s3) var(--s2) var(--s2); border-top: 1px solid var(--line); font-size: var(--small); }
+.jobs-list { display: grid; gap: var(--s3); max-height: 40vh; overflow-y: auto; }
+.job { display: grid; gap: 5px; min-width: 0; }
+.job-head { display: flex; align-items: center; }
+.job-head strong { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.job-head .icon-btn { width: 26px; height: 26px; }
+.job-head .icon-btn:last-child { margin-inline-end: -4px; }
+.job p { font-variant-numeric: tabular-nums; }
+.job .link { justify-self: start; }
+.jobs-more { margin-top: var(--s2); }
+.progress { height: 5px; border-radius: 3px; background: var(--press); overflow: hidden; }
+.progress span { display: block; height: 100%; border-radius: inherit; background: var(--action); transform-origin: left; transition: transform 300ms linear; }
+[dir="rtl"] .progress span { transform-origin: right; }
+.progress[data-unknown="true"] span { width: 30%; animation: seek 1.4s var(--ease-in-out) infinite alternate; }
+@keyframes seek { from { transform: translateX(0); } to { transform: translateX(233%); } }
+
+.main { overflow-y: auto; overscroll-behavior: contain; container: main / inline-size; }
+.main-files { overflow: hidden; }
+.page { display: grid; gap: var(--s6); align-content: start; max-width: 920px; margin: 0 auto; padding: var(--s6) var(--s6) var(--s7); }
+.solo { height: 100%; overflow-y: auto; container: main / inline-size; }
+
+/* Narrow window: names give way to icons, and activity moves to the bottom edge. */
+@media (max-width: 860px) {
+  .shell { grid-template-columns: 58px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .side { display: contents; }
+  .side::before { content: ""; grid-area: 1 / 1; background: var(--side); border-inline-end: 1px solid var(--line); }
+  .side .brand, .side .side-folders { display: none; }
+  .side nav:not(.side-folders) { grid-area: 1 / 1; align-content: start; gap: 4px; padding: var(--s4) var(--s2); position: relative; }
+  [data-platform="macos"] .side nav:not(.side-folders) { padding-top: 46px; }
+  .nav { justify-content: center; min-height: 40px; }
+  .nav-text { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .nav .badge { position: absolute; margin: -16px 0 0 20px; }
+  .main { grid-area: 1 / 2; }
+  .jobs { grid-area: 2 / 1 / auto / -1; margin: 0; padding: var(--s2) var(--s4); background: var(--side); }
+  .page { padding: var(--s5) var(--s5) var(--s6); }
+  [data-platform="macos"] .page { padding-top: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress span { transition: none; }
+  .progress[data-unknown="true"] span { width: 100%; animation: pulse 1.6s ease-in-out infinite alternate; }
+  @keyframes pulse { from { opacity: 0.35; } to { opacity: 0.8; } }
+}

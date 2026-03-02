@@ -1,0 +1,107 @@
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo.woff2") format("woff2-variations"), url("../fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Neutrals do the work. */
+  --canvas: oklch(0.967 0.004 220);
+  --side: oklch(0.942 0.006 220);
+  --surface: oklch(0.995 0.001 220);
+  --sunk: oklch(0.905 0.008 220);
+  --hover: oklch(0.24 0.02 230 / 0.055);
+  --press: oklch(0.24 0.02 230 / 0.1);
+  --line: oklch(0.24 0.02 230 / 0.12);
+  --line-strong: oklch(0.24 0.02 230 / 0.42);
+  --ink: oklch(0.24 0.02 230);
+  --dim: oklch(0.47 0.018 230);
+  --action: oklch(0.27 0.02 230);
+  --on-action: oklch(0.985 0.002 220);
+
+  /* Colour is reserved for evidence. */
+  --good: oklch(0.49 0.088 176);
+  --good-text: oklch(0.43 0.08 176);
+  --good-wash: oklch(0.49 0.088 176 / 0.1);
+  --caution: oklch(0.6 0.12 72);
+  --caution-text: oklch(0.47 0.1 65);
+  --caution-wash: oklch(0.7 0.13 75 / 0.16);
+  --bad: oklch(0.54 0.19 27);
+  --bad-text: oklch(0.49 0.18 27);
+  --bad-wash: oklch(0.54 0.19 27 / 0.09);
+  --on-bad: oklch(0.99 0 0);
+  --focus: oklch(0.52 0.13 245);
+
+  --shadow-1: 0 0 0 1px oklch(0.24 0.02 230 / 0.08), 0 1px 2px oklch(0.24 0.02 230 / 0.07);
+  --shadow-2: 0 0 0 1px oklch(0.24 0.02 230 / 0.09), 0 2px 4px oklch(0.24 0.02 230 / 0.07), 0 10px 20px -6px oklch(0.24 0.02 230 / 0.2);
+  --shadow-3: 0 0 0 1px oklch(0.24 0.02 230 / 0.09), 0 24px 60px -12px oklch(0.24 0.02 230 / 0.35);
+  --well: inset 0 1px 3px oklch(0.24 0.02 230 / 0.16);
+
+  /* Type: seven sizes, each with one job. */
+  --micro: 0.75rem;
+  --small: 0.8125rem;
+  --body: 0.875rem;
+  --head: 1rem;
+  --sub: 1.125rem;
+  --title: 1.5rem;
+  --display: 2rem;
+  --sans: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  --face: "Archivo", var(--sans);
+  --mono: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", Consolas, monospace;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 36px;
+  --s7: 56px;
+  --r1: 5px;
+  --r2: 8px;
+  --r-card: 10px;
+  --r3: 14px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --canvas: oklch(0.205 0.008 230);
+    --side: oklch(0.18 0.008 230);
+    --surface: oklch(0.262 0.01 230);
+    --sunk: oklch(0.155 0.008 230);
+    --hover: oklch(0.95 0.01 220 / 0.06);
+    --press: oklch(0.95 0.01 220 / 0.11);
+    --line: oklch(0.95 0.01 220 / 0.11);
+    --line-strong: oklch(0.95 0.01 220 / 0.42);
+    --ink: oklch(0.93 0.006 220);
+    --dim: oklch(0.72 0.012 225);
+    --action: oklch(0.92 0.006 220);
+    --on-action: oklch(0.2 0.01 230);
+    --good: oklch(0.7 0.1 176);
+    --good-text: oklch(0.78 0.095 176);
+    --good-wash: oklch(0.7 0.1 176 / 0.13);
+    --caution: oklch(0.77 0.125 78);
+    --caution-text: oklch(0.83 0.11 80);
+    --caution-wash: oklch(0.77 0.125 78 / 0.13);
+    --bad: oklch(0.66 0.18 27);
+    --bad-text: oklch(0.76 0.13 25);
+    --bad-wash: oklch(0.66 0.18 27 / 0.14);
+    --on-bad: oklch(0.17 0.02 27);
+    --focus: oklch(0.72 0.12 240);
+    --shadow-1: 0 0 0 1px oklch(0.95 0.01 220 / 0.09), 0 1px 2px oklch(0 0 0 / 0.3);
+    --shadow-2: 0 0 0 1px oklch(0.95 0.01 220 / 0.13), 0 10px 22px -6px oklch(0 0 0 / 0.6);
+    --shadow-3: 0 0 0 1px oklch(0.95 0.01 220 / 0.13), 0 24px 60px -12px oklch(0 0 0 / 0.75);
+    --well: inset 0 1px 3px oklch(0 0 0 / 0.5);
+  }
+}
+@media (prefers-contrast: more) {
+  :root { --dim: var(--ink); --line: var(--line-strong); }
+}
