@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "build:bridge": "tsc --noEmit && vite build --mode bridge --outDir dist-bridge",
-    "test": "vitest run",
+    "test": "vitest run --dir src",
     "e2e": "playwright test"
   },
   "dependencies": {

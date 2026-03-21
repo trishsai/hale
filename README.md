@@ -120,6 +120,8 @@ npm --prefix ui run e2e            # the real interface and engine in Chromium a
 
 Every test makes its own files, damages them on purpose where needed, and removes them. If your checkout is on an exFAT drive, build from the mirror that `scripts/sync-mirror.sh` makes, because exFAT has no symlinks.
 
+The one-page site is [docs/index.html](docs/index.html), ready for GitHub Pages.
+
 [Architecture](docs/ARCHITECTURE.md) · [Manifest format](docs/MANIFEST.md) · [Releasing](docs/RELEASING.md)
 
 ## License
