@@ -4,6 +4,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      only:
+        description: Run on one system only
+        type: choice
+        options: [both, Mac, Windows]
 permissions:
   contents: read
 concurrency:
@@ -15,9 +20,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { name: Mac, os: macos-15, bundles: "app,dmg" }
-          - { name: Windows, os: windows-2025, bundles: nsis }
+        include: ${{ fromJSON(
+          inputs.only == 'Mac' && '[{"name":"Mac","os":"macos-15","bundles":"app,dmg"}]' ||
+          inputs.only == 'Windows' && '[{"name":"Windows","os":"windows-2025","bundles":"nsis"}]' ||
+          '[{"name":"Mac","os":"macos-15","bundles":"app,dmg"},{"name":"Windows","os":"windows-2025","bundles":"nsis"}]') }}
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
