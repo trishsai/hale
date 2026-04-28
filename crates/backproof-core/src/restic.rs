@@ -175,7 +175,10 @@ impl Restic {
     /// Backs up `folder`. Returns the new snapshot, or `None` when nothing changed.
     pub fn backup(&self, folder: &Path, exclude_file: &Path, extra: &[String], parent: Option<&str>, progress: &mut dyn FnMut(i64, i64)) -> Result<(Option<String>, Finished)> {
         let mut c = self.cmd();
-        c.current_dir(folder).args(["backup", ".", "--host", HOST, "--tag", FILES_TAG, "--one-file-system", "--skip-if-unchanged"]);
+        c.current_dir(folder).args(["backup", ".", "--host", HOST, "--tag", FILES_TAG, "--skip-if-unchanged"]);
+        // Restic refuses this option on Windows, where a mounted drive is a link it does not enter.
+        #[cfg(not(windows))]
+        c.arg("--one-file-system");
         // Restic resolves "." through PWD when it can; patterns are anchored to this same path.
         c.env("PWD", folder).arg("--exclude-file").arg(exclude_file);
         c.args(extra.iter().map(|e| format!("--exclude={e}")));

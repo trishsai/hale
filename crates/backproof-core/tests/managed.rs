@@ -215,6 +215,24 @@ fn restore_tests_of_ordinary_folders() {
 }
 
 #[test]
+fn backups_do_not_follow_links_out_of_the_folder() {
+    let w = World::new();
+    let (a, b, _, m) = setup(&w);
+    write(&w.base, "outside/secret.txt", "do not store");
+    link_folder(&w.base.join("outside"), &a.join("link"));
+    let j = backup(&w, m);
+    assert_eq!(j["state"], "done", "{j}");
+    let key = w.call("reveal_key", json!({}));
+    let out = w.base.join("out");
+    std::fs::create_dir(&out).unwrap();
+    let o = w.call("open_backup", json!({"path": b, "key": key}));
+    let j = w.job("recover_backup", json!({"repo": o["repo"], "snapshot": o["snapshots"][0]["id"], "token": o["token"], "dest": out}));
+    assert_eq!((j["state"].as_str(), j["result"]["matched"].as_i64()), (Some("done"), Some(5)), "{j}");
+    let back = tree(Path::new(j["result"]["folder"].as_str().unwrap()));
+    assert!(!back.values().any(|v| v == b"do not store"), "{:?}", back.keys());
+}
+
+#[test]
 fn recovering_on_another_computer() {
     let w = World::new();
     let (a, b, _, m) = setup(&w);

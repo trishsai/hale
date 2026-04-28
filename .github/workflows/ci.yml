@@ -50,7 +50,7 @@ jobs:
       - run: npm --prefix ui run build
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: cargo test -p backproof-core
+      - run: cargo test -p backproof-core --no-fail-fast
 
       - name: Build the installer
         run: npx --prefix ui tauri build --bundles ${{ matrix.bundles }}

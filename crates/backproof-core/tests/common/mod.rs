@@ -254,6 +254,13 @@ pub fn edit(p: &Path, body: &str) {
     set_mtime(p, t + Duration::from_secs(60));
 }
 /// Copies a folder the way Finder or Explorer would, keeping dates.
+/// The kind of folder link anyone can make: a symlink, or a junction on Windows.
+pub fn link_folder(to: &Path, at: &Path) {
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(to, at).unwrap();
+    #[cfg(windows)]
+    assert!(std::process::Command::new("cmd").args(["/C", "mklink", "/J"]).arg(at).arg(to).status().unwrap().success());
+}
 pub fn copy_tree(from: &Path, to: &Path) {
     std::fs::create_dir_all(to).unwrap();
     for e in std::fs::read_dir(from).unwrap() {
@@ -267,9 +274,13 @@ pub fn copy_tree(from: &Path, to: &Path) {
         }
     }
 }
+/// Contents of real files only; links are left out.
 pub fn tree(root: &Path) -> std::collections::BTreeMap<String, Vec<u8>> {
     fn go(root: &Path, d: &Path, out: &mut std::collections::BTreeMap<String, Vec<u8>>) {
         for e in std::fs::read_dir(d).unwrap().flatten() {
+            if e.file_type().unwrap().is_symlink() {
+                continue;
+            }
             if e.path().is_dir() {
                 go(root, &e.path(), out);
             } else {

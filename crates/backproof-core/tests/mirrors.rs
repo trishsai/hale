@@ -214,11 +214,7 @@ fn links_are_not_followed_and_extras_are_not_counted() {
     let w = World::new();
     let (a, b, s, m) = pair(&w);
     write(&w.base, "outside/secret.txt", "do not read");
-    #[cfg(unix)]
-    std::os::unix::fs::symlink(w.base.join("outside"), a.join("link")).unwrap();
-    // A junction is the kind of link anyone can make on Windows without special rights.
-    #[cfg(windows)]
-    assert!(std::process::Command::new("cmd").args(["/C", "mklink", "/J"]).arg(a.join("link")).arg(w.base.join("outside")).status().unwrap().success());
+    link_folder(&w.base.join("outside"), &a.join("link"));
     write(&b, "only-here.txt", "extra");
     w.check(s, false);
     let o = w.overview();
