@@ -111,8 +111,16 @@ pub fn overlaps(a: &Path, b: &Path) -> bool {
     let (a, b) = (canon(a), canon(b));
     a.starts_with(&b) || b.starts_with(&a)
 }
+/// The real location of a path. The end of it may not exist yet: what does exist is still
+/// resolved, so the result can be compared with other resolved paths.
 pub fn canon(p: &Path) -> PathBuf {
-    std::fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf())
+    for up in p.ancestors().filter(|a| !a.as_os_str().is_empty()) {
+        if let Ok(real) = std::fs::canonicalize(up) {
+            let rest = p.strip_prefix(up).unwrap_or(Path::new(""));
+            return if rest.as_os_str().is_empty() { real } else { real.join(rest) };
+        }
+    }
+    p.to_path_buf()
 }
 
 #[cfg(target_os = "macos")]
@@ -149,6 +157,14 @@ mod tests {
         }
         // An absolute-looking path stays inside the root.
         assert_eq!(safe_join(r, "/etc/hosts").unwrap(), r.join("etc").join("hosts"));
+    }
+    #[test]
+    fn folders_that_do_not_exist_yet_still_overlap() {
+        let d = tempfile::tempdir().unwrap();
+        let real = std::fs::canonicalize(d.path()).unwrap();
+        assert_eq!(canon(&d.path().join("new/er")), real.join("new").join("er"));
+        assert!(overlaps(d.path(), &d.path().join("new")) && overlaps(&real.join("new"), d.path()));
+        assert!(!overlaps(&d.path().join("a"), &d.path().join("ab")));
     }
     #[test]
     fn excludes_only_system_files() {

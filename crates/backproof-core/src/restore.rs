@@ -263,7 +263,7 @@ pub fn check_destination(places: &HashMap<i64, (Place, bool)>, dest: &Path) -> R
         return Err(Error::failed("Choose a folder as the destination."));
     }
     for (p, _) in places.values().filter(|(p, _)| p.role != "source" && p.connected) {
-        if dest.starts_with(paths::canon(&p.root())) || dest.starts_with(p.root()) {
+        if paths::canon(&dest).starts_with(paths::canon(&p.root())) {
             return Err(Error::failed(format!(
                 "That folder is inside {}, which is one of your backups. Restoring there would change the backup, so choose another folder.",
                 p.name
