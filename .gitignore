@@ -11,3 +11,4 @@ dist-bridge/
 test-results/
 playwright-report/
 .e2e/
+/installers/

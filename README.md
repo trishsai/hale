@@ -8,7 +8,7 @@ Backproof is a desktop app for Mac and Windows that answers that question with e
 
 ![The first screen: if Macintosh HD failed today, you could get back 433 of 435 files](docs/images/overview.png)
 
-> **Status: early (0.1).** The Mac app has been built and tested on one Apple silicon Mac. The Windows app is built and tested on GitHub's Windows machines, without anyone having used its window yet. Neither is signed. See [Limitations](#limitations).
+> **Status: early (0.1).** The Mac app has been built and tested on one Apple silicon Mac. The Windows app has only run on GitHub's Windows machines: the engine tests pass there, and the installed app passes its self-test and [opens its window](docs/images/windows-first-launch.png). Nobody has used it by hand on Windows yet. Neither is signed. See [Limitations](#limitations).
 
 ## Three different claims
 
@@ -48,7 +48,7 @@ These show the packaged Mac app with made-up files, one of them damaged on purpo
 There is no signed download yet. Build it yourself (below), or take the installers from the [latest CI run](../../actions/workflows/ci.yml).
 
 - **Mac** (13.3 or later): open the DMG and drag Backproof to Applications. Because the app is not notarized, macOS blocks the first launch. Allow it in System Settings → Privacy & Security.
-- **Windows** (10 or 11, 64-bit): run the installer. SmartScreen will warn that the publisher is unknown.
+- **Windows** (10 or 11, 64-bit): run the installer. SmartScreen will warn that the publisher is unknown. The app needs Microsoft's WebView2, which Windows 11 includes. If it is missing, the installer downloads it from Microsoft; after that, Backproof works offline.
 
 Any build can prove itself on your machine, using temporary files only:
 
