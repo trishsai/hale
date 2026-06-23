@@ -68,7 +68,7 @@ export function Detail({ id }: { id: number }) {
       <Fold title="What happened to this file">
         <ol class="trail">
           {f.events.map((e, i) => <li key={i}><time dateTime={new Date(e.ts).toISOString()}>{dateTime(e.ts)}</time><p>{e.message}</p></li>)}
-          <li><time dateTime={new Date(f.first_seen).toISOString()}>{dateTime(f.first_seen)}</time><p>Backproof first saw this file.</p></li>
+          <li><time dateTime={new Date(f.first_seen).toISOString()}>{dateTime(f.first_seen)}</time><p>Hale first saw this file.</p></li>
         </ol>
       </Fold>
     </aside>

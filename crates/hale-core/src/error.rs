@@ -44,7 +44,7 @@ impl std::error::Error for Error {}
 
 impl From<rusqlite::Error> for Error {
     fn from(e: rusqlite::Error) -> Self {
-        Self::failed(format!("Backproof could not use its local database: {e}"))
+        Self::failed(format!("Hale could not use its local database: {e}"))
     }
 }
 impl From<std::io::Error> for Error {
@@ -69,8 +69,7 @@ pub fn explain_io(e: &std::io::Error) -> String {
         NotFound => "The file or folder is no longer there.".into(),
         PermissionDenied => {
             if cfg!(target_os = "macos") {
-                "The system refused permission to read this. Check the file’s permissions, or allow Backproof under System Settings › Privacy & Security › Files and Folders."
-                    .into()
+                "The system refused permission to read this. Check the file’s permissions, or allow Hale under System Settings › Privacy & Security › Files and Folders.".into()
             } else {
                 "The system refused permission to read this. Check the file’s permissions, or whether another program has it locked.".into()
             }

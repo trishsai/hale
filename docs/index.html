@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Backproof: which of your files could you get back?</title>
+<title>Hale: which of your files could you get back?</title>
 <meta name="description" content="A free, open-source desktop app for Mac and Windows that checks your backups by reading them and practising a restore. Local only.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -67,18 +67,18 @@ footer { margin-top: clamp(56px, 9vw, 104px); padding-block: 24px 48px; border-t
 <div class="wrap">
   <header class="top">
     <span class="brand">
-      <svg width="26" height="29" viewBox="8 5 48 54" aria-hidden="true"><mask id="m"><rect width="64" height="64" fill="#fff"/><path d="M22 46.6l5.6 5.4L38.5 41" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></mask><path fill="currentColor" fill-rule="evenodd" d="M10 6h29a12.2 12.2 0 0 1 0 24.4H10zM20 15.2v6h18a3 3 0 0 0 0-6z"/><path fill="currentColor" mask="url(#m)" d="M10 34.6h33a11.7 11.7 0 0 1 0 23.4H10z"/></svg>
-      Backproof
+      <svg width="26" height="29" viewBox="8 5 48 54" aria-hidden="true"><mask id="m"><rect width="64" height="64" fill="#fff"/><path d="M23 34.2l6.2 6L42 27.4" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/></mask><path fill="currentColor" mask="url(#m)" d="M8 6h14.5v13.5H41V6h3.5A11.5 11.5 0 0 1 56 17.5v29A11.5 11.5 0 0 1 44.5 58H41V48H22.5v10H8z"/></svg>
+      Hale
     </span>
-    <a href="https://github.com/trishsai/backproof">GitHub</a>
+    <a href="https://github.com/trishsai/hale">GitHub</a>
   </header>
   <main>
     <div class="hero">
       <h1>If a drive failed today, which of your files could you get back?</h1>
-      <p>Backproof reads your files and their copies, compares them, and practises restoring them. You get an answer that has been checked, for Mac and Windows, without anything leaving your computer.</p>
+      <p>Hale reads your files and their copies, compares them, and practises restoring them. You get an answer that has been checked, for Mac and Windows, without anything leaving your computer.</p>
       <div class="go">
-        <a class="btn" href="https://github.com/trishsai/backproof#install">Get Backproof on GitHub</a>
-        <a href="https://github.com/trishsai/backproof#limitations">Read its limitations</a>
+        <a class="btn" href="https://github.com/trishsai/hale#install">Get Hale on GitHub</a>
+        <a href="https://github.com/trishsai/hale#limitations">Read its limitations</a>
       </div>
       <p class="state">Free and open source. Early version 0.1: installers are not signed yet, and the Windows window has not been used by a person yet.</p>
     </div>
@@ -86,7 +86,7 @@ footer { margin-top: clamp(56px, 9vw, 104px); padding-block: 24px 48px; border-t
       <div class="bay">
         <picture>
           <source srcset="images/overview-dark.png" media="(prefers-color-scheme: dark)">
-          <img src="images/overview.png" width="2240" height="1560" alt="Backproof’s first screen. It says: If Macintosh HD failed today, you could get back 433 of 435 files. Below, it lists a damaged copy, a file with no good copy, a missing original, and the last restore test.">
+          <img src="images/overview.png" width="2240" height="1560" alt="Hale’s first screen. It says: If Macintosh HD failed today, you could get back 433 of 435 files. Below, it lists a damaged copy, a file with no good copy, a missing original, and the last restore test.">
         </picture>
       </div>
       <figcaption>The Mac app with made-up files. One copy was damaged on purpose. Two partitions of one external drive are shown as the single drive they are.</figcaption>
@@ -94,7 +94,7 @@ footer { margin-top: clamp(56px, 9vw, 104px); padding-block: 24px 48px; border-t
 
     <section aria-labelledby="claims">
       <h2 id="claims">“Backed up” is the weakest of three claims</h2>
-      <p class="lead">Backproof never lets one stand in for another.</p>
+      <p class="lead">Hale never lets one stand in for another.</p>
       <div class="claims">
         <div>
           <svg class="mark" style="color:var(--dim)" width="34" height="34" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h8.5a5.5 5.5 0 0 1 0 11H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
@@ -114,7 +114,7 @@ footer { margin-top: clamp(56px, 9vw, 104px); padding-block: 24px 48px; border-t
     <section aria-labelledby="plain">
       <h2 id="plain">Careful with your files, plain about doubt</h2>
       <dl class="plain">
-        <div><dt>Your own folders are only read</dt><dd>Backproof never replaces, moves or deletes a file in a folder you ask it to watch. Restores go where you choose and never overwrite.</dd></div>
+        <div><dt>Your own folders are only read</dt><dd>Hale never replaces, moves or deletes a file in a folder you ask it to watch. Restores go where you choose and never overwrite.</dd></div>
         <div><dt>Two copies that disagree</dt><dd>If nothing on record shows which one is right, the answer is “undetermined”, and the choice is yours.</dd></div>
         <div><dt>Backups you can open without it</dt><dd>Managed backups are standard encrypted Restic repositories. Reports include a hash list that <code>b3sum</code> can check.</dd></div>
         <div><dt>No account, no server</dt><dd>The app makes no network connections. It has no telemetry and no AI.</dd></div>
@@ -124,9 +124,9 @@ footer { margin-top: clamp(56px, 9vw, 104px); padding-block: 24px 48px; border-t
   </main>
   <footer>
     <span>MIT licence. Includes Restic (BSD 2-Clause).</span>
-    <a href="https://github.com/trishsai/backproof">Source</a>
-    <a href="https://github.com/trishsai/backproof/blob/main/docs/ARCHITECTURE.md">How it works</a>
-    <span>Not related to backproof.io.</span>
+    <a href="https://github.com/trishsai/hale">Source</a>
+    <a href="https://github.com/trishsai/hale/blob/main/docs/ARCHITECTURE.md">How it works</a>
+    <span>Not related to hale»studio.</span>
   </footer>
 </div>
 </body>

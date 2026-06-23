@@ -2,6 +2,7 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore: ["docs/**", "**.md"]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -50,7 +51,7 @@ jobs:
       - run: npm --prefix ui run build
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: cargo test -p backproof-core --no-fail-fast
+      - run: cargo test -p hale-core --no-fail-fast
 
       - name: Build the installer
         run: npx --prefix ui tauri build --bundles ${{ matrix.bundles }}
@@ -62,10 +63,10 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           at=$(hdiutil attach target/release/bundle/dmg/*.dmg -nobrowse | tail -1 | cut -f3)
-          cp -R "$at/Backproof.app" /Applications/
+          cp -R "$at/Hale.app" /Applications/
           hdiutil detach "$at"
-          codesign --verify --deep --strict /Applications/Backproof.app
-          /Applications/Backproof.app/Contents/MacOS/backproof --self-test
+          codesign --verify --deep --strict /Applications/Hale.app
+          /Applications/Hale.app/Contents/MacOS/hale --self-test
       - name: Install, self-test, open the window, uninstall (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -73,28 +74,28 @@ jobs:
           $ErrorActionPreference = "Stop"
           $setup = Get-Item target/release/bundle/nsis/*-setup.exe
           Start-Process $setup -ArgumentList "/S" -Wait
-          $exe = Get-Item "$env:LOCALAPPDATA/Backproof/backproof.exe"
+          $exe = Get-Item "$env:LOCALAPPDATA/Hale/hale.exe"
           $p = Start-Process $exe -ArgumentList "--self-test", "$env:RUNNER_TEMP\self-test.json" -Wait -PassThru
           Get-Content "$env:RUNNER_TEMP/self-test.json" -Encoding utf8
           if ($p.ExitCode -ne 0) { throw "self-test failed" }
-          $env:BACKPROOF_DATA_DIR = "$env:RUNNER_TEMP\data"
+          $env:HALE_DATA_DIR = "$env:RUNNER_TEMP\data"
           $p = Start-Process $exe -PassThru
           Start-Sleep 20
           $p.Refresh()
           if ($p.HasExited) { throw "the app closed by itself with code $($p.ExitCode)" }
           "Window title: '$($p.MainWindowTitle)'"
-          if ($p.MainWindowTitle -ne "Backproof") { throw "no window appeared" }
+          if ($p.MainWindowTitle -ne "Hale") { throw "no window appeared" }
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
           $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
           $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height
           [System.Drawing.Graphics]::FromImage($i).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
           $i.Save("$env:RUNNER_TEMP\windows-window.png")
           Stop-Process $p
-          Start-Process "$env:LOCALAPPDATA/Backproof/uninstall.exe" -ArgumentList "/S" -Wait
+          Start-Process "$env:LOCALAPPDATA/Hale/uninstall.exe" -ArgumentList "/S" -Wait
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: Backproof-${{ matrix.name }}
+          name: Hale-${{ matrix.name }}
           if-no-files-found: ignore
           retention-days: 14
           path: |

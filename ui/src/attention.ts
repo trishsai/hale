@@ -66,7 +66,7 @@ export function attention(o: Overview): Item[] {
     if (b.same_drive > 0) {
       const unknown = !s.drive_known || s.copies.some((c) => !c.drive_known);
       add({ id: `same${s.id}`, tone: "caution", title: `${files(b.same_drive)} in ${s.name} ${b.same_drive === 1 ? "has" : "have"} no copy on a separate drive`,
-        about: unknown ? "Backproof cannot tell whether the copies are on different hardware, so it does not count them as separate." : "The copies are good, but one drive failure would take the original and the copy together.",
+        about: unknown ? "Hale cannot tell whether the copies are on different hardware, so it does not count them as separate." : "The copies are good, but one drive failure would take the original and the copy together.",
         label: "Add a copy", act: { do: "add_copy", source: s.id } });
     }
     if (b.unverified > 0 && !s.copies.some((c) => busy(c.id, ["check"]))) {

@@ -78,10 +78,9 @@ export const Logo = ({ size = 24 }: { size?: number }) => {
     <svg class="logo" width={size} height={size} viewBox="8 5 48 54" aria-hidden="true">
       <mask id={id}>
         <rect width="64" height="64" fill="#fff" />
-        <path d="M22 46.6l5.6 5.4L38.5 41" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M23 34.2l6.2 6L42 27.4" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
       </mask>
-      <path fill="currentColor" fill-rule="evenodd" d="M10 6h29a12.2 12.2 0 0 1 0 24.4H10zM20 15.2v6h18a3 3 0 0 0 0-6z" />
-      <path fill="currentColor" mask={`url(#${id})`} d="M10 34.6h33a11.7 11.7 0 0 1 0 23.4H10z" />
+      <path fill="currentColor" mask={`url(#${id})`} d="M8 6h14.5v13.5H41V6h3.5A11.5 11.5 0 0 1 56 17.5v29A11.5 11.5 0 0 1 44.5 58H41V48H22.5v10H8z" />
     </svg>
   );
 };

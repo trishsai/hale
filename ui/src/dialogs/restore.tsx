@@ -126,8 +126,8 @@ export function OpenBackup({ close }: { close: () => void }) {
       footer={<><Button onClick={close}>Cancel</Button>{o ? <Button look="primary" disabled={!dest || !snap || busy} onClick={begin}>Recover files</Button> : <Button look="primary" type="submit" form="open-backup" disabled={!path || busy}>{busy ? "Opening…" : "Open backup"}</Button>}</>}>
       {!o ? (
         <form id="open-backup" onSubmit={open}>
-          <p>Use this on a new computer, or when Backproof’s own history is gone. You need the backup folder and its recovery key.</p>
-          <div class="picker" data-set={!!path}><Mark kind="listed" size={22} tone="quiet" /><div>{path ? <strong><Path path={path} /></strong> : <span class="dim">The folder named “Backproof - …”</span>}</div><Button autoFocus onClick={async () => setPath((await pickFolder("Choose the backup folder")) ?? path)}>{path ? "Change…" : "Choose folder…"}</Button></div>
+          <p>Use this on a new computer, or when Hale’s own history is gone. You need the backup folder and its recovery key.</p>
+          <div class="picker" data-set={!!path}><Mark kind="listed" size={22} tone="quiet" /><div>{path ? <strong><Path path={path} /></strong> : <span class="dim">The folder named “Hale - …”</span>}</div><Button autoFocus onClick={async () => setPath((await pickFolder("Choose the backup folder")) ?? path)}>{path ? "Change…" : "Choose folder…"}</Button></div>
           <label class="stack">Recovery key<input type="text" class="mono" autocomplete="off" spellcheck={false} value={key} onInput={(e) => setKey(e.currentTarget.value)} /></label>
           <p class="dim">Leave the key empty to use the one in this computer’s keychain.</p>
         </form>

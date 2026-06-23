@@ -234,7 +234,7 @@ function Several({ ids, clear }: { ids: number[]; clear: () => void }) {
       <header><div><h2>{num(ids.length)} files selected</h2></div><IconButton icon="close" label="Clear selection" onClick={clear} /></header>
       {missing && (
         <>
-          <p>If you deleted these on purpose, say so and Backproof stops asking. Copies and backups stay where they are.</p>
+          <p>If you deleted these on purpose, say so and Hale stops asking. Copies and backups stay where they are.</p>
           <div class="actions"><Button onClick={() => act("retire", `${files(ids.length)} marked as deleted on purpose.`)}>I deleted these on purpose</Button></div>
         </>
       )}

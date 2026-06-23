@@ -60,7 +60,7 @@ export const issues: Record<Issue, IssueText> = {
   },
   original_cloud_only: {
     text: "Only in the cloud", tone: "caution", title: (n) => `${files(n)} ${n1(n, "is", "are")} not stored on this computer`,
-    about: "Only a placeholder is on this drive. Backproof does not download files, so it cannot check this one.",
+    about: "Only a placeholder is on this drive. Hale does not download files, so it cannot check this one.",
   },
   original_changing: {
     text: "In use during check", tone: "caution", title: (n) => `${files(n)} ${n1(n, "was", "were")} changing during the last check`,

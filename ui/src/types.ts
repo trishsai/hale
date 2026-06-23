@@ -1,4 +1,4 @@
-// Shapes returned by crates/backproof-core/src/api.rs.
+// Shapes returned by crates/hale-core/src/api.rs.
 export type Ms = number;
 export type Bucket = "none" | "outdated" | "unverified" | "same_drive" | "one" | "many";
 export type Issue =

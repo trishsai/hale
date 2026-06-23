@@ -48,7 +48,7 @@ function Question({ o }: { o: Data }) {
         )}
       </fieldset>
       <Breakdown w={d.what_if} />
-      {!d.known && <p class="note"><Mark kind="caution" size={16} />Backproof cannot tell which physical drive this is, so copies on it never count as separate.</p>}
+      {!d.known && <p class="note"><Mark kind="caution" size={16} />Hale cannot tell which physical drive this is, so copies on it never count as separate.</p>}
     </section>
   );
 }

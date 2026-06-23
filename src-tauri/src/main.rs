@@ -1,6 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-//! The desktop shell: a window, native dialogs, and a bridge to `backproof-core`.
-use backproof_core::{api, drives::OsProbe, engine::Engine, power, secrets::Keychain, selftest};
+//! The desktop shell: a window, native dialogs, and a bridge to `hale-core`.
+use hale_core::{api, drives::OsProbe, engine::Engine, power, secrets::Keychain, selftest};
 use serde_json::Value;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -15,7 +15,7 @@ async fn api_call(core: Core<'_>, cmd: String, args: Value) -> Result<Value, Str
     let e = core.inner().clone();
     tauri::async_runtime::spawn_blocking(move || api::dispatch(&e, &cmd, &args).map_err(|e| e.msg))
         .await
-        .map_err(|_| "Something went wrong inside Backproof. Please try again.".to_string())?
+        .map_err(|_| "Something went wrong inside Hale. Please try again.".to_string())?
 }
 
 #[tauri::command]
@@ -76,10 +76,10 @@ fn main() {
         .setup(|app| {
             // A separate data folder also gets a separate keychain entry, so trying things out
             // can never touch the real recovery key.
-            let custom = std::env::var_os("BACKPROOF_DATA_DIR").map(PathBuf::from);
+            let custom = std::env::var_os("HALE_DATA_DIR").map(PathBuf::from);
             let service = match &custom {
-                Some(d) => format!("Backproof ({})", d.display()),
-                None => "Backproof".into(),
+                Some(d) => format!("Hale ({})", d.display()),
+                None => "Hale".into(),
             };
             let data = match custom {
                 Some(d) => d,
@@ -88,7 +88,7 @@ fn main() {
             let engine = match Engine::new(&data, &restic_path(), Arc::new(OsProbe), Arc::new(Keychain { service }), Arc::new(power::on_battery)) {
                 Ok(e) => e,
                 Err(e) => {
-                    app.dialog().message(format!("Backproof could not open its history in {}.\n\n{}", data.display(), e.msg)).title("Backproof").blocking_show();
+                    app.dialog().message(format!("Hale could not open its history in {}.\n\n{}", data.display(), e.msg)).title("Hale").blocking_show();
                     std::process::exit(1);
                 }
             };
@@ -111,7 +111,7 @@ fn main() {
             }
         })
         .build(tauri::generate_context!())
-        .expect("Backproof could not start");
+        .expect("Hale could not start");
     app.run(|app, e| match e {
         #[cfg(target_os = "macos")]
         tauri::RunEvent::Reopen { .. } => show(app),

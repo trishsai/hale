@@ -59,7 +59,7 @@ export function History() {
   return (
     <div class="page">
       <header class="with-actions" data-tauri-drag-region>
-        <div><h1>History</h1><p class="lead">Everything Backproof did and found, in the order it happened.</p></div>
+        <div><h1>History</h1><p class="lead">Everything Hale did and found, in the order it happened.</p></div>
         <div class="actions">
           <label class="check"><input type="checkbox" checked={problems} onChange={(e) => { setRows(null); setProblems(e.currentTarget.checked); }} />Problems only</label>
           <Button onClick={exportReport}>Export report…</Button>

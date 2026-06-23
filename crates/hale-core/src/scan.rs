@@ -363,7 +363,7 @@ fn record_reads(run: &mut Run, place: &Place, pending: &mut Vec<(i64, i64, Strin
             }
             Outcome::Changing => {
                 rep.changing += 1;
-                tx.execute("UPDATE copies SET state='changing',note='It was being changed while Backproof read it.' WHERE file_id=? AND place_id=?", [file, place.id])?;
+                tx.execute("UPDATE copies SET state='changing',note='It was being changed while Hale read it.' WHERE file_id=? AND place_id=?", [file, place.id])?;
             }
             // Left unseen, so the final step records it as missing.
             Outcome::Vanished => {

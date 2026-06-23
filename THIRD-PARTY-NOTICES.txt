@@ -1,6 +1,6 @@
 THIRD-PARTY NOTICES
 
-Backproof is distributed under the MIT License. It includes the software below.
+Hale is distributed under the MIT License. It includes the software below.
 
 ==============================================================================
 Restic 0.20.0, an unmodified official build, runs as a separate program.

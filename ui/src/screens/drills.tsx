@@ -15,7 +15,7 @@ export function Drills({ o }: { o: Overview }) {
     <div class="page">
       <header data-tauri-drag-region>
         <h1>Restore tests</h1>
-        <p class="lead">Backproof brings a mix of recently changed, older and long-untested files back from a copy into a temporary folder, compares each one with its record, and deletes the temporary files.</p>
+        <p class="lead">Hale brings a mix of recently changed, older and long-untested files back from a copy into a temporary folder, compares each one with its record, and deletes the temporary files.</p>
       </header>
       {copies.length > 0 && (
         <section aria-labelledby="test-now">
@@ -67,7 +67,7 @@ function Test({ d }: { d: Drill }) {
         <div class="test-body">
           <p class="dim">
             Tried {files(n)}, {bytes(d.bytes)}{seconds && `, in ${count(seconds, "second")}`}, {n < d.eligible ? <>out of {count(d.eligible, "stored version")}. The rest were not tested this time.</> : "which is every version stored there."}
-            {d.too_large > 0 && ` ${count(d.too_large, "version")} exceeded the size limit for tests.`} {d.cleaned ? "The temporary files were deleted afterwards." : "Some temporary files could not be deleted yet; Backproof will try again."}
+            {d.too_large > 0 && ` ${count(d.too_large, "version")} exceeded the size limit for tests.`} {d.cleaned ? "The temporary files were deleted afterwards." : "Some temporary files could not be deleted yet; Hale will try again."}
           </p>
           {rows && (
             <table>

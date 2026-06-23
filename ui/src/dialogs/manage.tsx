@@ -33,7 +33,7 @@ export function Rename({ id, name, close }: { id: number; name: string; close: (
   return (
     <Dialog title="Rename" onClose={close} footer={<><Button onClick={close}>Cancel</Button><Button look="primary" type="submit" form="rename" disabled={busy || !v.trim()}>Rename</Button></>}>
       <form id="rename" onSubmit={save}>
-        <label class="stack">Name in Backproof<input type="text" autoFocus value={v} maxLength={80} onInput={(e) => setV(e.currentTarget.value)} /></label>
+        <label class="stack">Name in Hale<input type="text" autoFocus value={v} maxLength={80} onInput={(e) => setV(e.currentTarget.value)} /></label>
         <p class="dim">The folder itself keeps its name.</p>
         <Problem text={error} />
       </form>
@@ -54,7 +54,7 @@ export function Remove({ id, close }: { id: number; close: () => void }) {
   };
   return (
     <Dialog title={source ? `Stop protecting ${p.name}?` : `Stop tracking ${p.name}?`} onClose={close} footer={<><Button onClick={close}>Keep it</Button><Button look="danger" disabled={busy} onClick={go}>{source ? "Stop protecting" : "Stop tracking"}</Button></>}>
-      <p>No file is deleted. {source ? "Backproof forgets this folder, its recorded versions and what it knows about the copies." : "Backproof forgets this copy and stops checking it."}</p>
+      <p>No file is deleted. {source ? "Hale forgets this folder, its recorded versions and what it knows about the copies." : "Hale forgets this copy and stops checking it."}</p>
       {p.role === "managed" && <p>The backup stays in <strong>{p.path}</strong> and can still be opened with your recovery key.</p>}
       <p class="dim">This cannot be undone. Export a report first if you want to keep the record.</p>
       <Problem text={error} />

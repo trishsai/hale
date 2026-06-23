@@ -1,5 +1,5 @@
 [package]
-name = "backproof"
+name = "hale"
 description = "Find out which of your files you could actually recover"
 version.workspace = true
 edition.workspace = true
@@ -9,7 +9,7 @@ license.workspace = true
 tauri-build = "2.8"
 
 [dependencies]
-backproof-core.workspace = true
+hale-core.workspace = true
 serde_json.workspace = true
 tauri = "2.13"
 tauri-plugin-dialog = "2.9"

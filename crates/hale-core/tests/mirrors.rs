@@ -1,4 +1,4 @@
-//! Ordinary folder copies: what Backproof concludes, and what it refuses to conclude.
+//! Ordinary folder copies: what Hale concludes, and what it refuses to conclude.
 mod common;
 use common::*;
 use serde_json::json;
@@ -198,7 +198,7 @@ fn spaces_unicode_and_case() {
     w.check(s, false);
     let o = w.overview();
     assert_eq!((o["files"].as_i64(), o["buckets"]["one"].as_i64()), (Some(6), Some(6)), "{o}");
-    let insensitive = !backproof_core::paths::case_sensitive(&a);
+    let insensitive = !hale_core::paths::case_sensitive(&a);
     std::fs::rename(a.join("d/MiXeD.TxT"), a.join("d/mixed.txt")).unwrap();
     w.check(s, false);
     let o = w.overview();
@@ -234,7 +234,7 @@ fn overlapping_folders_are_refused() {
         assert!(w.try_call(cmd, json!({"source": s, "path": p})).is_err(), "{cmd} {}", p.display());
     }
     assert!(w.try_call("add_source", json!({"path": a.join("trip")})).is_err());
-    assert!(!b.join("Backproof - Photos").exists(), "a refused backup leaves nothing behind");
+    assert!(!b.join("Hale - Photos").exists(), "a refused backup leaves nothing behind");
 }
 
 #[test]

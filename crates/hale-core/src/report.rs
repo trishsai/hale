@@ -1,4 +1,4 @@
-//! Reports written for someone who has to inspect or recover the data without Backproof.
+//! Reports written for someone who has to inspect or recover the data without Hale.
 //! The manifest format is the one `b3sum --check` reads, documented in docs/MANIFEST.md.
 use crate::error::Result;
 use crate::paths;
@@ -111,7 +111,7 @@ pub fn issue_words(i: &str) -> &'static str {
 }
 
 pub fn export(c: &Connection, into: &Path) -> Result<PathBuf> {
-    let dir = crate::restore::free_name(into, &format!("Backproof report {}", local_stamp(now_ms(), "%Y-%m-%d %H.%M")));
+    let dir = crate::restore::free_name(into, &format!("Hale report {}", local_stamp(now_ms(), "%Y-%m-%d %H.%M")));
     std::fs::create_dir(&dir)?;
     let places = place::all(c)?;
     let set = Settings::load(c)?;
@@ -200,14 +200,14 @@ pub fn export(c: &Connection, into: &Path) -> Result<PathBuf> {
 
 fn html(c: &Connection, places: &[place::Place], set: &Settings) -> Result<String> {
     let mut h = String::from(
-        r#"<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Backproof report</title><style>
+        r#"<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Hale report</title><style>
 :root{color-scheme:light dark}body{font:15px/1.5 system-ui,sans-serif;max-width:60rem;margin:3rem auto;padding:0 1.25rem}h1{font-size:1.6rem}h2{font-size:1.15rem;margin-top:2.5rem}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:.4rem .8rem .4rem 0;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);vertical-align:top}
 td.n,th.n{text-align:right}code{font-size:.85em;overflow-wrap:anywhere}.note{opacity:.75}@media print{body{margin:0}}</style>"#,
     );
     let _ = write!(
         h,
-        "<h1>Backproof report</h1><p>Made {}. This describes what was known at that time. A file counts as verified only if a copy’s contents were read and matched the recorded version. Times shown for a copy are when it was last read.</p>",
+        "<h1>Hale report</h1><p>Made {}. This describes what was known at that time. A file counts as verified only if a copy’s contents were read and matched the recorded version. Times shown for a copy are when it was last read.</p>",
         esc(&local_time(now_ms()))
     );
     let mixes: HashMap<i64, status::Mix> = places.iter().filter(|p| p.role == "source").map(|p| Ok((p.id, status::load_mix(c, p.id)?))).collect::<Result<_>>()?;
@@ -316,14 +316,14 @@ td.n,th.n{text-align:right}code{font-size:.85em;overflow-wrap:anywhere}.note{opa
         h.push_str("</table></details>");
     }
     let _ = write!(h, "<h2>Recovering files</h2><ul><li><b>Ordinary folders</b> can be opened and copied directly.<li><b>Managed backups</b> are Restic repositories. Each has a “HOW TO RECOVER.txt” beside it with the exact commands. They need your recovery key, which is not in this report.<li>To check recovered files yourself, install <a href=\"https://github.com/BLAKE3-team/BLAKE3\">b3sum</a>, open a terminal in the recovered folder, and run <code>b3sum --check</code> with the manifest file from this report.</ul>
-<h2>What this report cannot tell you</h2><ul><li>Whether a file was already damaged before Backproof first read it.<li>The condition of files that a restore test did not include.<li>Anything that happened to a copy after its last read. Copies not read in {} days are flagged in the app.</ul></html>", set.stale_days);
+<h2>What this report cannot tell you</h2><ul><li>Whether a file was already damaged before Hale first read it.<li>The condition of files that a restore test did not include.<li>Anything that happened to a copy after its last read. Copies not read in {} days are flagged in the app.</ul></html>", set.stale_days);
     Ok(h)
 }
 
 /// The printable recovery sheet. The one place the key is written to a file, at the user's request.
 pub fn recovery_sheet(c: &Connection, key: &str) -> Result<String> {
     let mut s = format!(
-        "BACKPROOF RECOVERY SHEET\r\nMade {}\r\n\r\nRecovery key:\r\n\r\n    {key}\r\n\r\nThis key opens every managed backup made by Backproof on this computer:\r\n\r\n",
+        "HALE RECOVERY SHEET\r\nMade {}\r\n\r\nRecovery key:\r\n\r\n    {key}\r\n\r\nThis key opens every managed backup made by Hale on this computer:\r\n\r\n",
         local_time(now_ms())
     );
     let mut any = false;
@@ -334,7 +334,7 @@ pub fn recovery_sheet(c: &Connection, key: &str) -> Result<String> {
     if !any {
         s.push_str("  (none yet)\r\n");
     }
-    s.push_str("\r\nKeep this sheet somewhere other than this computer and the backup drives.\r\nAnyone with the key and a backup drive can read your files.\r\nWithout the key, nobody can open these backups, including the makers of Backproof.\r\n\r\nTo recover on any computer: install Backproof and choose “Recover from a Backproof\r\nbackup”, or install Restic (https://restic.net) and follow “HOW TO RECOVER.txt” in the\r\nbackup folder. When asked for a password, enter the key with its dashes.\r\n");
+    s.push_str("\r\nKeep this sheet somewhere other than this computer and the backup drives.\r\nAnyone with the key and a backup drive can read your files.\r\nWithout the key, nobody can open these backups, including the makers of Hale.\r\n\r\nTo recover on any computer: install Hale and choose “Recover from a Hale\r\nbackup”, or install Restic (https://restic.net) and follow “HOW TO RECOVER.txt” in the\r\nbackup folder. When asked for a password, enter the key with its dashes.\r\n");
     Ok(s)
 }
 

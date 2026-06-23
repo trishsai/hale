@@ -1,4 +1,4 @@
-//! Runs the bundled Restic program. Backproof adds no backup format of its own.
+//! Runs the bundled Restic program. Hale adds no backup format of its own.
 //! Behaviour relied on here is from https://restic.readthedocs.io (0.20) and is covered by tests.
 use crate::control::Control;
 use crate::error::{Error, Kind, Result};
@@ -11,9 +11,9 @@ use std::sync::mpsc;
 use std::thread;
 use std::time::{Duration, Instant};
 
-pub const FILES_TAG: &str = "backproof-files";
-pub const MANIFEST_TAG: &str = "backproof-manifest";
-pub const HOST: &str = "backproof";
+pub const FILES_TAG: &str = "hale-files";
+pub const MANIFEST_TAG: &str = "hale-manifest";
+pub const HOST: &str = "hale";
 
 pub struct Restic {
     bin: PathBuf,

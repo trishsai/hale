@@ -1,7 +1,7 @@
 //! Development only; never shipped. Runs the real engine behind the real interface in a browser
 //! so the interface can be tested automatically. Listens on this computer only.
 //! Usage: dev-bridge <data-dir> <restic> <ui-dist> [port]
-use backproof_core::{api, drives::OsProbe, engine::Engine, power, secrets::InMemory};
+use hale_core::{api, drives::OsProbe, engine::Engine, power, secrets::InMemory};
 use serde_json::{Value, json};
 use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;

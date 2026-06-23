@@ -1,4 +1,4 @@
-//! Local SQLite store. Everything Backproof knows is here; nothing leaves the computer.
+//! Local SQLite store. Everything Hale knows is here; nothing leaves the computer.
 use crate::error::{Error, Result};
 use rusqlite::{Connection, OptionalExtension, params};
 use std::path::Path;
@@ -7,8 +7,8 @@ use std::time::Duration;
 const SCHEMA_VERSION: i64 = 1;
 
 /// Vocabulary
-/// * place    – a folder Backproof reads: the original (`source`), an ordinary copy (`mirror`),
-///   or a Restic repository created by Backproof (`managed`).
+/// * place    – a folder Hale reads: the original (`source`), an ordinary copy (`mirror`),
+///   or a Restic repository created by Hale (`managed`).
 /// * version  – recorded content of a file (BLAKE3 + size + time). One per file is current.
 /// * copy     – what was last seen of a file in one place, including the original itself.
 /// * stored   – one version of a file held inside a managed backup, spanning snapshots.
@@ -92,7 +92,7 @@ CREATE TABLE drill_files(
   file_id INTEGER NOT NULL, stored_id INTEGER, path TEXT NOT NULL, size INTEGER NOT NULL, why TEXT NOT NULL,
   expected BLOB, actual BLOB, result TEXT NOT NULL, note TEXT, at INTEGER,
   PRIMARY KEY(drill_id,seq)) WITHOUT ROWID;
--- Temporary folders Backproof created. Only these are ever cleaned up.
+-- Temporary folders Hale created. Only these are ever cleaned up.
 CREATE TABLE temp_dirs(path TEXT PRIMARY KEY, job_id INTEGER, created_at INTEGER NOT NULL);
 CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 "#;
@@ -124,7 +124,7 @@ pub fn open_memory() -> Result<Connection> {
 fn migrate(c: &mut Connection) -> Result<()> {
     let v: i64 = c.query_row("PRAGMA user_version", [], |r| r.get(0))?;
     if v > SCHEMA_VERSION {
-        return Err(Error::failed("This history was written by a newer version of Backproof. Please update the app."));
+        return Err(Error::failed("This history was written by a newer version of Hale. Please update the app."));
     }
     if v < 1 {
         let tx = c.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;

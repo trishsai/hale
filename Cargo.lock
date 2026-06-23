@@ -239,38 +239,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
 
 [[package]]
-name = "backproof"
-version = "0.1.0"
-dependencies = [
- "backproof-core",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tauri-plugin-opener",
- "tauri-plugin-single-instance",
-]
-
-[[package]]
-name = "backproof-core"
-version = "0.1.0"
-dependencies = [
- "blake3",
- "getrandom 0.4.4",
- "jiff",
- "keyring",
- "libc",
- "plist",
- "rusqlite",
- "serde",
- "serde_json",
- "tar",
- "tempfile",
- "unicode-normalization",
- "windows-sys 0.61.2",
-]
-
-[[package]]
 name = "base64"
 version = "0.21.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -791,7 +759,7 @@ dependencies = [
 name = "dev-bridge"
 version = "0.1.0"
 dependencies = [
- "backproof-core",
+ "hale-core",
  "serde_json",
  "tiny_http",
 ]
@@ -1476,6 +1444,38 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
+]
+
+[[package]]
+name = "hale"
+version = "0.1.0"
+dependencies = [
+ "hale-core",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tauri-plugin-opener",
+ "tauri-plugin-single-instance",
+]
+
+[[package]]
+name = "hale-core"
+version = "0.1.0"
+dependencies = [
+ "blake3",
+ "getrandom 0.4.4",
+ "jiff",
+ "keyring",
+ "libc",
+ "plist",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "tar",
+ "tempfile",
+ "unicode-normalization",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

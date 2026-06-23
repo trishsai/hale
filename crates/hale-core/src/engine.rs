@@ -232,18 +232,13 @@ impl Engine {
         if n > 0 {
             db::log(
                 &c,
-                Event {
-                    level: "info",
-                    kind: "resumed",
-                    msg: "Backproof closed while work was in progress. It will continue from the last saved point.".into(),
-                    ..Default::default()
-                },
+                Event { level: "info", kind: "resumed", msg: "Hale closed while work was in progress. It will continue from the last saved point.".into(), ..Default::default() },
             )?;
         }
         c.execute("UPDATE drills SET state='interrupted' WHERE state='running'", [])?;
         // A backup opened with a typed key cannot continue without that key.
         c.execute(
-            "UPDATE jobs SET state='failed',message='Backproof was closed before this finished. Start it again.' WHERE kind='recover' AND state IN('queued','waiting','paused')",
+            "UPDATE jobs SET state='failed',message='Hale was closed before this finished. Start it again.' WHERE kind='recover' AND state IN('queued','waiting','paused')",
             [],
         )?;
         restore::clean_temp_dirs(&c, None)?;

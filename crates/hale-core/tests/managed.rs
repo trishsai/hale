@@ -17,7 +17,7 @@ fn setup(w: &World) -> (PathBuf, PathBuf, i64, i64) {
     }
     let s = w.source(&a.join("Docs"));
     let m = w.managed(s, &b);
-    (a.join("Docs"), b.join("Backproof - Docs"), s, m)
+    (a.join("Docs"), b.join("Hale - Docs"), s, m)
 }
 fn backup(w: &World, m: i64) -> Value {
     w.job("backup", json!({"place": m}))
@@ -302,7 +302,7 @@ fn schedules_run_only_what_is_due() {
 
 #[test]
 fn the_self_test_used_on_packaged_builds_passes() {
-    let r = backproof_core::selftest::run(&restic(), std::sync::Arc::new(backproof_core::secrets::InMemory::default()));
+    let r = hale_core::selftest::run(&restic(), std::sync::Arc::new(hale_core::secrets::InMemory::default()));
     assert_eq!(r["ok"], true, "{r:#}");
     assert_eq!(r["cleaned"], true);
 }

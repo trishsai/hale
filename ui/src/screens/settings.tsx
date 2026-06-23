@@ -42,7 +42,7 @@ export function Settings() {
       </header>
       <section>
         <h2>Schedule</h2>
-        <p class="dim">Runs while Backproof is open and the drive is connected. If the time passes while it is closed, it catches up later.</p>
+        <p class="dim">Runs while Hale is open and the drive is connected. If the time passes while it is closed, it catches up later.</p>
         <Field label="Look for changes" about="Lists every file and reads the ones that changed.">{days("quick_days")}</Field>
         <Field label="Back up" about="Managed backups only. Suspicious changes are held back for review.">{days("backup_days")}</Field>
         <Field label="Read every file in full" about="Finds silent damage. On a large drive this can take many hours.">{days("full_days")}</Field>
@@ -82,8 +82,8 @@ export function Settings() {
       <section class="about">
         <Logo size={28} />
         <div>
-          <p><strong>Backproof {app.value.version}</strong></p>
-          <p class="dim">Open source under the MIT licence. Backups are stored by Restic (BSD 2-Clause). Licence texts for everything included are in THIRD-PARTY-NOTICES.txt inside the app. Backproof makes no network connections.</p>
+          <p><strong>Hale {app.value.version}</strong></p>
+          <p class="dim">Open source under the MIT licence. Backups are stored by Restic (BSD 2-Clause). Licence texts for everything included are in THIRD-PARTY-NOTICES.txt inside the app. Hale makes no network connections.</p>
         </div>
       </section>
     </div>

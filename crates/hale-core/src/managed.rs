@@ -1,5 +1,5 @@
-//! Backups Backproof creates itself, stored in a standard Restic repository.
-//! Snapshots are only ever added: Backproof never forgets, prunes, or repairs, so a failed
+//! Backups Hale creates itself, stored in a standard Restic repository.
+//! Snapshots are only ever added: Hale never forgets, prunes, or repairs, so a failed
 //! run leaves every earlier backup exactly as it was.
 use crate::db::{self, Event};
 use crate::engine::Run;
@@ -28,7 +28,7 @@ pub fn open_known(run: &Run, p: &Place, root: &Path) -> Result<Restic> {
     let r = engine_for(run, root)?;
     match (r.repo_id()?, &p.repo_id) {
         (Some(id), Some(known)) if id == *known => Ok(r),
-        (Some(_), _) => Err(Error::failed(format!("The backup in “{}” is not the one Backproof made there. It was left untouched.", root.display()))),
+        (Some(_), _) => Err(Error::failed(format!("The backup in “{}” is not the one Hale made there. It was left untouched.", root.display()))),
         (None, _) => Err(Error::failed(format!("The backup in “{}” has been removed or damaged: no Restic repository was found there.", root.display()))),
     }
 }
@@ -498,13 +498,13 @@ fn in_batches(run: &mut Run, restic: &Restic, p: &Place, snap: &str, wants: Vec<
 
 fn write_readme(root: &Path, source: &str) -> Result<()> {
     let text = format!(
-        "BACKPROOF BACKUP OF “{source}”\r\n\r\n\
+        "HALE BACKUP OF “{source}”\r\n\r\n\
 The folder “{REPO_DIR}” next to this file is a standard Restic repository.\r\n\
-You do not need Backproof to get your files back.\r\n\r\n\
-To recover with Backproof:\r\n\
-  Install Backproof, choose “Recover from a Backproof backup”, select this folder,\r\n\
+You do not need Hale to get your files back.\r\n\r\n\
+To recover with Hale:\r\n\
+  Install Hale, choose “Recover from a Hale backup”, select this folder,\r\n\
   and enter your recovery key.\r\n\r\n\
-To recover without Backproof:\r\n\
+To recover without Hale:\r\n\
   1. Install Restic (free): https://restic.net\r\n\
   2. Open a terminal in this folder.\r\n\
   3. List backups:       restic -r {REPO_DIR} snapshots --tag {}\r\n\

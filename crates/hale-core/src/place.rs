@@ -46,7 +46,7 @@ fn row(r: &Row) -> rusqlite::Result<Place> {
 }
 
 pub fn get(db: &Connection, id: i64) -> Result<Place> {
-    db.query_row(&format!("{SELECT} WHERE p.id=?"), [id], row).optional()?.ok_or_else(|| Error::failed("That folder is no longer part of Backproof."))
+    db.query_row(&format!("{SELECT} WHERE p.id=?"), [id], row).optional()?.ok_or_else(|| Error::failed("That folder is no longer part of Hale."))
 }
 pub fn all(db: &Connection) -> Result<Vec<Place>> {
     let mut st = db.prepare(&format!("{SELECT} ORDER BY COALESCE(p.source_id,p.id), p.source_id IS NOT NULL, p.id"))?;
@@ -99,11 +99,11 @@ fn join_mount(mount: &str, rel: &str) -> PathBuf {
 /// Splits an absolute path into (volume, path within it).
 pub fn identify(probe: &dyn DriveProbe, path: &Path) -> Result<(crate::drives::Volume, String)> {
     let path = clean(path)?;
-    let vol = probe.volume_of(&path).ok_or_else(|| Error::failed("Backproof could not work out which drive this folder is on, so it cannot use it."))?;
+    let vol = probe.volume_of(&path).ok_or_else(|| Error::failed("Hale could not work out which drive this folder is on, so it cannot use it."))?;
     let rel = paths::rel_string(&vol.mount, &path)
         .or_else(|| if vol.mount == Path::new(MAC_DATA) { paths::rel_string(Path::new("/"), &path) } else { None })
         .or_else(|| paths::rel_string(&paths::canon(&vol.mount), &path))
-        .ok_or_else(|| Error::failed("This folder’s name contains characters Backproof cannot store."))?;
+        .ok_or_else(|| Error::failed("This folder’s name contains characters Hale cannot store."))?;
     Ok((vol, rel))
 }
 

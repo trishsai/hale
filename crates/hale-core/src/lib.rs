@@ -1,4 +1,4 @@
-//! Backproof core: everything except the window.
+//! Hale core: everything except the window.
 //!
 //! Layers, lowest first. Each can be tested without the ones above it:
 //! `paths`, `hash`, `control`, `drives` → `classify` (pure rules) → `scan`, `restic`, `managed`,

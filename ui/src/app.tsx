@@ -24,7 +24,7 @@ function Sidebar() {
   const problems = o ? attention(o).filter((i) => i.tone === "bad").length : 0;
   return (
     <aside class="side" data-tauri-drag-region>
-      <div class="brand" data-tauri-drag-region><Logo /><span>Backproof</span></div>
+      <div class="brand" data-tauri-drag-region><Logo /><span>Hale</span></div>
       <nav aria-label="Main">
         {nav.map(([id, label, icon]) => (
           <button key={id} type="button" class="nav" title={label} aria-current={screen.value === id && (id !== "files" || fileView.value.source === null) ? "page" : undefined}

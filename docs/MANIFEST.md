@@ -1,6 +1,6 @@
 # Manifest format
 
-A manifest lists what every file in one protected folder should contain. You get one per folder when you export a report (`manifest <number> <folder name>.b3`), and one is stored inside every managed backup so it can be checked on a computer that has never seen Backproof.
+A manifest lists what every file in one protected folder should contain. You get one per folder when you export a report (`manifest <number> <folder name>.b3`), and one is stored inside every managed backup so it can be checked on a computer that has never seen Hale.
 
 It is plain UTF-8 text, one file per line, sorted by path:
 
@@ -13,13 +13,13 @@ It is plain UTF-8 text, one file per line, sorted by path:
 - The path relative to the folder, with `/` between parts on every system. Names keep the Unicode form the file system reported.
 - If a path contains a backslash or a line break, the line starts with `\` and those characters are written `\\`, `\n` and `\r`.
 
-This is the format of the `b3sum` tool, so you can check a folder without Backproof:
+This is the format of the `b3sum` tool, so you can check a folder without Hale:
 
 ```sh
 cd "/path/to/a/copy"
 b3sum --check "/path/to/manifest 1 Photos.b3"
 ```
 
-The hash is the current *recorded* version: what the file contained at the last check you accepted. A changed file that Backproof flagged and you have not reviewed keeps its earlier hash. Files marked as deleted on purpose, and files found only in a copy, are left out.
+The hash is the current *recorded* version: what the file contained at the last check you accepted. A changed file that Hale flagged and you have not reviewed keeps its earlier hash. Files marked as deleted on purpose, and files found only in a copy, are left out.
 
 A manifest is not signed. It shows that contents match, not who wrote it.

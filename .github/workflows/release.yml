@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: The tag must match the version in the app
         run: test "v$(node -p "require('./src-tauri/tauri.conf.json').version")" = "$GITHUB_REF_NAME"
-      - run: gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --draft --title "Backproof ${GITHUB_REF_NAME#v}" --generate-notes
+      - run: gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --draft --title "Hale ${GITHUB_REF_NAME#v}" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
   build:
@@ -36,7 +36,7 @@ jobs:
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - run: node scripts/fetch-restic.mjs ${{ matrix.target }}
       - run: npm --prefix ui ci
-      - run: cargo test -p backproof-core
+      - run: cargo test -p hale-core
       - name: Build the installer
         run: |
           # A secret that is not set arrives as an empty value, which is not the same as absent.
@@ -52,8 +52,8 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       - name: Self-test
         run: |
-          app=target/release/bundle/macos/Backproof.app/Contents/MacOS/backproof
-          [ "$RUNNER_OS" = Windows ] && app=target/release/backproof.exe
+          app=target/release/bundle/macos/Hale.app/Contents/MacOS/hale
+          [ "$RUNNER_OS" = Windows ] && app=target/release/hale.exe
           "$app" --self-test "$RUNNER_TEMP/self-test.json" || { cat "$RUNNER_TEMP/self-test.json"; exit 1; }
       - name: Attach with checksums
         run: |

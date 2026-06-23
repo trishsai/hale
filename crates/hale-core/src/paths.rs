@@ -75,7 +75,7 @@ pub const EXCLUDED_NAMES: &[&str] = &[
     ".apdisk",
     "Icon\r",
 ];
-pub const STAGING_PREFIX: &str = ".backproof-restore-";
+pub const STAGING_PREFIX: &str = ".hale-restore-";
 
 pub fn is_excluded(name: &str) -> bool {
     name.starts_with("._") || name.starts_with(STAGING_PREFIX) || EXCLUDED_NAMES.iter().any(|n| n.eq_ignore_ascii_case(name))

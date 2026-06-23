@@ -76,7 +76,7 @@ pub fn dispatch(e: &Engine, cmd: &str, a: &Value) -> Result<Value> {
         "save_key_sheet" => {
             let key = e.secrets.get()?.ok_or_else(|| Error::failed("There is no recovery key yet."))?;
             let c = e.open_db()?;
-            let to = restore::free_name(Path::new(text(a, "dest")?), "Backproof recovery sheet.txt");
+            let to = restore::free_name(Path::new(text(a, "dest")?), "Hale recovery sheet.txt");
             std::fs::write(&to, report::recovery_sheet(&c, &key)?)?;
             json!(to)
         }
@@ -390,7 +390,7 @@ fn add_copy(e: &Engine, role: &str, source: i64, path: &Path) -> Result<Value> {
             return Err(Error::failed("This folder already holds a backup. Choose the folder that should contain the new backup, not the backup itself."));
         }
         let safe: String = src.name.chars().map(|c| if c.is_control() || r#"\/:*?"<>|"#.contains(c) { '-' } else { c }).collect();
-        final_path = path.join(format!("Backproof - {}", safe.trim().trim_end_matches('.')));
+        final_path = path.join(format!("Hale - {}", safe.trim().trim_end_matches('.')));
     }
     let all = place::all(&e.open_db()?)?;
     for p in all.iter().filter(|p| p.connected) {
@@ -452,7 +452,7 @@ fn remove_place(e: &Engine, id: i64) -> Result<Value> {
     let ids: Vec<i64> = place::of_source(&c, p.source_id)?.iter().filter(|q| p.role == "source" || q.id == id).map(|q| q.id).collect();
     for i in &ids {
         if c.prepare("SELECT 1 FROM jobs WHERE place_id=? AND state='running'")?.exists([i])? {
-            return Err(Error::failed("Backproof is working on this folder. Stop that first."));
+            return Err(Error::failed("Hale is working on this folder. Stop that first."));
         }
     }
     let tx = c.transaction()?;
@@ -665,7 +665,7 @@ fn enter_key(e: &Engine, typed: &str) -> Result<Value> {
 /// Opens a backup made elsewhere: the "my computer died" path.
 fn open_backup(e: &Engine, a: &Value) -> Result<Value> {
     let path = Path::new(text(a, "path")?);
-    let repo = managed::find_repo(path).ok_or_else(|| Error::failed("No backup was found in that folder. Choose the folder named “Backproof - …”."))?;
+    let repo = managed::find_repo(path).ok_or_else(|| Error::failed("No backup was found in that folder. Choose the folder named “Hale - …”."))?;
     let key = match a["key"].as_str().filter(|k| !k.trim().is_empty()) {
         Some(k) => secrets::normalise(k),
         None => e.secrets.get()?.ok_or_else(|| Error::failed("Enter the recovery key for this backup."))?,
@@ -678,7 +678,7 @@ fn open_backup(e: &Engine, a: &Value) -> Result<Value> {
     Ok(json!({"repo": repo, "snapshots": snaps, "token": token}))
 }
 
-/// Resolves something Backproof tracks to a path the shell may show in Finder or Explorer.
+/// Resolves something Hale tracks to a path the shell may show in Finder or Explorer.
 fn locate(e: &Engine, a: &Value) -> Result<Value> {
     let c = e.open_db()?;
     let p = place::get(&c, int(a, "place")?)?;

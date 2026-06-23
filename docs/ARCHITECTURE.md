@@ -5,7 +5,7 @@ ui/                       TypeScript and Preact. Shows what is recorded; decides
   │  one call: (command, JSON) → JSON, plus "changed" and "progress" events
 src-tauri/                The window, native dialogs, the keychain. About 130 lines.
   │
-crates/backproof-core/    Everything else, with no window code.
+crates/hale-core/         Everything else, with no window code.
   ├─ SQLite               history, queue, evidence
   └─ Restic (bundled)     managed backups, run as a separate program
 
@@ -60,15 +60,15 @@ Volumes that turn out to share a device are merged, permanently. The mistake to 
 - A read error is followed by a check that the drive is still there. If it is not, nothing is concluded about any file and the job waits for the drive.
 - A volume is recognised by its identifier, so a different drive mounted at the same path is not trusted.
 - A file that changes while it is read gets no hash.
-- Backups only add snapshots. Backproof never runs `forget`, `prune` or `repair`, so a failed backup leaves earlier ones as they were.
+- Backups only add snapshots. Hale never runs `forget`, `prune` or `repair`, so a failed backup leaves earlier ones as they were.
 - Restores and tests write to a new folder that carries a marker and is on record. Only such folders are ever cleaned up. Finished files are moved into place with an operation that fails if the name is taken.
 
 ## Security notes
 
-- The window can call only Backproof's own commands. It has no file system, shell or network permission, and its content security policy allows no remote content.
+- The window can call only Hale's own commands. It has no file system, shell or network permission, and its content security policy allows no remote content.
 - Restic gets the key through its environment, not its command line. Its cache is disabled.
 - Stored paths are joined with a check that refuses anything that could leave the chosen folder. Links are not followed.
 
 ## Settings worth knowing
 
-`BACKPROOF_DATA_DIR` starts the app with a separate history and a separate keychain entry, for trying things out. `--self-test [file]` runs the installed program end to end in a temporary folder.
+`HALE_DATA_DIR` starts the app with a separate history and a separate keychain entry, for trying things out. `--self-test [file]` runs the installed program end to end in a temporary folder.

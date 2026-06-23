@@ -9,7 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const cargo = (...a) => execFileSync("cargo", a, { cwd: root, maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "inherit"] }).toString();
 const used = new Set();
 for (const t of ["aarch64-apple-darwin", "x86_64-apple-darwin", "x86_64-pc-windows-msvc"]) {
-  for (const l of cargo("tree", "-p", "backproof", "-e", "normal", "--target", t, "--prefix", "none", "--format", "{p}").split("\n")) {
+  for (const l of cargo("tree", "-p", "hale", "-e", "normal", "--target", t, "--prefix", "none", "--format", "{p}").split("\n")) {
     const m = l.match(/^(\S+) v(\S+)/);
     if (m) used.add(`${m[1]} ${m[2]}`);
   }
@@ -36,7 +36,7 @@ for (const n of ["preact", "@preact/signals", "@preact/signals-core", "@tauri-ap
 const line = "=".repeat(78);
 const out = [
   "THIRD-PARTY NOTICES", "",
-  "Backproof is distributed under the MIT License. It includes the software below.", "",
+  "Hale is distributed under the MIT License. It includes the software below.", "",
   line, "Restic 0.20.0, an unmodified official build, runs as a separate program.", "Source: https://github.com/restic/restic/tree/v0.20.0", line, "",
   clean(readFileSync(join(root, "licenses", "restic.txt"), "utf8")), "",
   "Restic itself is built from the Go standard library and these modules. Their licences are", "in the source of each module at the version shown.", "",

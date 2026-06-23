@@ -11,7 +11,7 @@ The release workflow has not been run yet. Treat the first release as its test.
 
 ## Updating Restic
 
-Change `VERSION` and the checksums in `scripts/fetch-restic.mjs`, using `SHA256SUMS` from the Restic release after checking its signature. Update `licenses/restic*.txt`, run `cargo test -p backproof-core`, and read the release notes for changes to exit codes or `--json` output.
+Change `VERSION` and the checksums in `scripts/fetch-restic.mjs`, using `SHA256SUMS` from the Restic release after checking its signature. Update `licenses/restic*.txt`, run `cargo test -p hale-core`, and read the release notes for changes to exit codes or `--json` output.
 
 ## Signing
 
@@ -24,4 +24,4 @@ Changing the app's identifier or signature later makes macOS ask again before th
 
 ## Changing the name
 
-The name appears in `tauri.conf.json` (`productName`, `identifier`), the interface, the logo, and the folders Backproof creates (`Backproof - <name>`). Changing the identifier moves the history folder, so do it before the first public release.
+The name appears in `tauri.conf.json` (`productName`, `identifier`), the interface, the logo, and the folders Hale creates (`Hale - <name>`). Changing the identifier moves the history folder, so do it before the first public release.

@@ -23,10 +23,10 @@ export function AddFolder({ close }: { close: () => void }) {
   };
   return (
     <Dialog title="Protect a folder" onClose={close} footer={<><Button onClick={close}>Cancel</Button><Button look="primary" disabled={!at || busy} onClick={next}>Continue</Button></>}>
-      <p>Choose the folder that holds your originals. Backproof only reads it, and only looks inside folders you choose.</p>
+      <p>Choose the folder that holds your originals. Hale only reads it, and only looks inside folders you choose.</p>
       <Picker at={at} choose={choose} busy={busy} label="Choose folder…" />
       {at?.whole_volume && <p class="note"><Mark kind="caution" size={16} />This is a whole drive, up to {bytes(at.total - at.free)} to read the first time. Choosing just the folders that matter is faster and gives clearer answers.</p>}
-      {at && !at.drive_known && <p class="note"><Mark kind="caution" size={16} />Backproof cannot tell which physical drive this is, so it will not count any copy as being on a separate one.</p>}
+      {at && !at.drive_known && <p class="note"><Mark kind="caution" size={16} />Hale cannot tell which physical drive this is, so it will not count any copy as being on a separate one.</p>}
       <Problem text={error} />
     </Dialog>
   );
@@ -91,12 +91,12 @@ export function AddCopy({ source, close }: { source: number; close: () => void }
         <label class="choice"><input type="radio" name="role" checked={role === "managed"} onChange={() => { setRole("managed"); setAt(null); setError(""); }} />
           <span><strong>Make a managed backup</strong><span class="dim">Encrypted, keeps earlier versions, and stores only what changed. Made with Restic.</span></span></label>
         <label class="choice"><input type="radio" name="role" checked={role === "mirror"} onChange={() => { setRole("mirror"); setAt(null); setError(""); }} />
-          <span><strong>Check a copy I already have</strong><span class="dim">A folder you copied or synced yourself. Backproof only ever reads it.</span></span></label>
+          <span><strong>Check a copy I already have</strong><span class="dim">A folder you copied or synced yourself. Hale only ever reads it.</span></span></label>
       </fieldset>
       <Picker at={at} choose={choose} busy={busy} label={role === "managed" ? "Choose where…" : "Choose folder…"} />
-      {at && role === "managed" && <p class="dim">A new folder named “Backproof - {s.name}” will be created inside it. Nothing already there is changed.</p>}
+      {at && role === "managed" && <p class="dim">A new folder named “Hale - {s.name}” will be created inside it. Nothing already there is changed.</p>}
       {same && <p class="note"><Mark kind="caution" size={16} />This is on the same physical drive as the original. It helps if you delete a file by mistake, but not if the drive fails.</p>}
-      {at && !at.drive_known && <p class="note"><Mark kind="caution" size={16} />Backproof cannot tell which physical drive this is, so it will not count it as separate.</p>}
+      {at && !at.drive_known && <p class="note"><Mark kind="caution" size={16} />Hale cannot tell which physical drive this is, so it will not count it as separate.</p>}
       <Problem text={error} />
     </Dialog>
   );

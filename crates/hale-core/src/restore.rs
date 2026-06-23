@@ -15,7 +15,7 @@ use serde_json::{Value, json};
 use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
 
-const MARKER: &str = ".backproof-temporary";
+const MARKER: &str = ".hale-temporary";
 
 // ---- temporary folders ----
 
@@ -25,10 +25,10 @@ pub fn temp_dir(run: &Run, parent: &Path) -> Result<PathBuf> {
     // Recorded first, so a crash right after creation still leaves a trace to clean up.
     run.db.execute("INSERT INTO temp_dirs VALUES(?,?,?)", params![d.to_string_lossy(), run.job, now_ms()])?;
     std::fs::create_dir(&d)?;
-    std::fs::write(d.join(MARKER), b"Temporary files made by Backproof. Safe to delete when Backproof is closed.\n")?;
+    std::fs::write(d.join(MARKER), b"Temporary files made by Hale. Safe to delete when Hale is closed.\n")?;
     Ok(d)
 }
-/// Deletes a folder only if Backproof made it: right name, marker present, on record.
+/// Deletes a folder only if Hale made it: right name, marker present, on record.
 pub fn remove_temp(c: &Connection, d: &Path) -> bool {
     let named = d.file_name().is_some_and(|n| n.to_string_lossy().starts_with(paths::STAGING_PREFIX));
     let on_record = c.prepare("SELECT 1 FROM temp_dirs WHERE path=?").and_then(|mut s| s.exists([d.to_string_lossy()])).unwrap_or(false);

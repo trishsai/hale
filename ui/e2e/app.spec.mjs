@@ -28,6 +28,8 @@ test.beforeAll(async ({ browser }) => {
   usb = w.drive("Field Backup");
   w.copy(P, join(usb.at, "Photos"));
   s = await serve({ data: join(w.base, "app"), restic: join(root, `src-tauri/binaries/restic-${triple}`), dist: join(root, "ui/dist-bridge"), bin: process.env.BRIDGE ?? join(root, "target/debug/dev-bridge"), port: 4787 });
+  // Scheduled work would start whenever it liked; these tests start everything themselves.
+  await s.api("save_settings", { ...(await s.api("settings")), quick_days: 0, full_days: 0, drill_days: 0, backup_days: 0 });
   page = await (await browser.newContext({ viewport: { width: 1120, height: 780 } })).newPage();
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
@@ -159,7 +161,7 @@ test("an edit makes the backup outdated until the next backup", async () => {
 test("recovering a backup with only its folder and key", async () => {
   await nav("Settings");
   await page.getByRole("button", { name: "Recover from an existing backup…" }).click();
-  await pick(join(usb.at, "Backproof - Documents"));
+  await pick(join(usb.at, "Hale - Documents"));
   await dialog().getByRole("button", { name: "Choose folder…" }).click();
   await dialog().getByLabel("Recovery key").fill("AAAAA-AAAAA-AAAAA-AAAAA-AAAAA-AAAAA-AAAAA-AAAAA");
   await dialog().getByRole("button", { name: "Open backup" }).click();

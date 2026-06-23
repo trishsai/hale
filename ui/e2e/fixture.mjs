@@ -1,6 +1,6 @@
 // Builds made-up files on two real drives, starts the real engine behind the real interface,
 // and tidies up. Nothing here reads or writes anything it did not create itself.
-//   BACKPROOF_E2E_DRIVE  a folder on a second physical drive (optional; without it every copy
+//   HALE_E2E_DRIVE  a folder on a second physical drive (optional; without it every copy
 //                        is on one drive and the separate-drive checks are skipped)
 import { execFileSync, spawn } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, utimesSync, writeFileSync } from "node:fs";
@@ -80,8 +80,8 @@ export async function serve({ data, restic, dist, bin, port }) {
 }
 
 export function world() {
-  const base = realpathSync(mkdtempSync(join(tmpdir(), "backproof-e2e-")));
-  const second = process.env.BACKPROOF_E2E_DRIVE;
+  const base = realpathSync(mkdtempSync(join(tmpdir(), "hale-e2e-")));
+  const second = process.env.HALE_E2E_DRIVE;
   const drives = [];
   return {
     base, separate: !!second,

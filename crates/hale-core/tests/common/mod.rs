@@ -1,10 +1,10 @@
 //! Fixture drives: temporary folders that can be unplugged, renamed, or filled up.
 //! No test reads or writes anything outside its own temporary folder.
 #![allow(dead_code)]
-use backproof_core::drives::{DriveKind, DriveProbe, Volume};
-use backproof_core::engine::{Engine, Settings};
-use backproof_core::secrets::{InMemory, SecretStore};
-use backproof_core::{api, error};
+use hale_core::drives::{DriveKind, DriveProbe, Volume};
+use hale_core::engine::{Engine, Settings};
+use hale_core::secrets::{InMemory, SecretStore};
+use hale_core::{api, error};
 use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -42,7 +42,7 @@ impl DriveProbe for FakeDrives {
                     drive_name: label,
                     total: 1 << 40,
                     free: f.free.unwrap_or(1 << 39),
-                    case_sensitive: backproof_core::paths::case_sensitive(&f.mount),
+                    case_sensitive: hale_core::paths::case_sensitive(&f.mount),
                 }
             })
             .collect()
@@ -71,7 +71,7 @@ pub struct World {
 }
 
 pub fn restic() -> PathBuf {
-    if let Some(p) = std::env::var_os("BACKPROOF_TEST_RESTIC") {
+    if let Some(p) = std::env::var_os("HALE_TEST_RESTIC") {
         return p.into();
     }
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../src-tauri/binaries");
@@ -97,7 +97,7 @@ impl World {
         Self::at(tempfile::tempdir().unwrap())
     }
     pub fn at(tmp: tempfile::TempDir) -> Self {
-        let base = backproof_core::place::clean(tmp.path()).unwrap();
+        let base = hale_core::place::clean(tmp.path()).unwrap();
         let (drives, keys, battery) = (Arc::new(FakeDrives::default()), Arc::new(InMemory::default()), Arc::new(AtomicBool::new(false)));
         let engine = engine_at(&base.join("app"), &drives, keys.clone(), &battery);
         let w = Self { tmp, base, drives, keys, battery, engine };
@@ -284,7 +284,7 @@ pub fn tree(root: &Path) -> std::collections::BTreeMap<String, Vec<u8>> {
             if e.path().is_dir() {
                 go(root, &e.path(), out);
             } else {
-                out.insert(backproof_core::paths::key(&backproof_core::paths::rel_string(root, &e.path()).unwrap()), std::fs::read(e.path()).unwrap());
+                out.insert(hale_core::paths::key(&hale_core::paths::rel_string(root, &e.path()).unwrap()), std::fs::read(e.path()).unwrap());
             }
         }
     }

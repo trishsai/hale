@@ -11,7 +11,7 @@ use std::sync::Arc;
 
 /// The version the installed program runs, with a keychain entry of its own.
 pub fn run_with_keychain(restic: &Path) -> Value {
-    let k = Arc::new(Keychain { service: format!("Backproof self-test {}", crate::util::random_id()) });
+    let k = Arc::new(Keychain { service: format!("Hale self-test {}", crate::util::random_id()) });
     let mut v = run(restic, k.clone());
     let removed = k.forget();
     v["keychain"] = json!(if v["ok"] == true && removed.is_ok() { "stored, read, used and removed a key" } else { "not confirmed" });
@@ -23,7 +23,7 @@ pub fn run_with_keychain(restic: &Path) -> Value {
 }
 
 pub fn run(restic: &Path, secrets: Arc<dyn SecretStore>) -> Value {
-    let base = std::env::temp_dir().join(format!("backproof-self-test-{}", crate::util::random_id()));
+    let base = std::env::temp_dir().join(format!("hale-self-test-{}", crate::util::random_id()));
     let mut steps: Vec<Value> = vec![];
     let r = std::fs::create_dir(&base).map_err(Error::from).and_then(|_| work(restic, secrets, &base, &mut steps));
     crate::restore::make_deletable(&base);

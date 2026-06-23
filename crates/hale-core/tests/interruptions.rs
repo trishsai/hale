@@ -103,7 +103,7 @@ fn a_different_drive_at_the_same_path_is_not_trusted() {
 
 #[test]
 fn a_changing_file_gets_no_hash() {
-    use backproof_core::{control::Control, hash};
+    use hale_core::{control::Control, hash};
     let w = World::new();
     let p = write(&w.base, "log", vec![1u8; 3_000_000]);
     let stop = std::sync::atomic::AtomicBool::new(false);
@@ -179,10 +179,10 @@ fn an_interrupted_restore_resumes_without_repeating() {
 /// Runs only as a child process of the test below: starts a backup and expects to be killed.
 #[test]
 fn crash_child() {
-    let Some(base) = std::env::var_os("BACKPROOF_CRASH_BASE") else { return };
+    let Some(base) = std::env::var_os("HALE_CRASH_BASE") else { return };
     let base = PathBuf::from(base);
     let drives = std::sync::Arc::new(FakeDrives::default());
-    let keys = std::sync::Arc::new(backproof_core::secrets::InMemory::default());
+    let keys = std::sync::Arc::new(hale_core::secrets::InMemory::default());
     let e = engine_at(&base.join("app"), &drives, keys.clone(), &Default::default());
     let w = World { tmp: tempfile::tempdir().unwrap(), base: base.clone(), drives, keys, battery: Default::default(), engine: e };
     let (a, b) = big(&w);
@@ -192,20 +192,20 @@ fn crash_child() {
     w.settings(|s| s.speed = "full".into());
     w.job("backup", json!({"place": m}));
     write(&a, "d/new.bin", vec![9u8; 30_000_000]);
-    w.settings(|s| s.speed = std::env::var("BACKPROOF_CRASH_SPEED").unwrap());
+    w.settings(|s| s.speed = std::env::var("HALE_CRASH_SPEED").unwrap());
     w.call("backup", json!({"place": m}));
     std::fs::write(base.join("ready"), "").unwrap();
     w.run();
 }
 
 fn crash_during(phase: &str) {
-    use backproof_core::secrets::SecretStore;
+    use hale_core::secrets::SecretStore;
     let tmp = tempfile::tempdir().unwrap();
-    let base = backproof_core::place::clean(tmp.path()).unwrap();
+    let base = hale_core::place::clean(tmp.path()).unwrap();
     let mut child = std::process::Command::new(std::env::current_exe().unwrap())
         .args(["--exact", "crash_child"])
-        .env("BACKPROOF_CRASH_BASE", &base)
-        .env("BACKPROOF_CRASH_SPEED", "10")
+        .env("HALE_CRASH_BASE", &base)
+        .env("HALE_CRASH_SPEED", "10")
         .stdout(std::process::Stdio::null())
         .spawn()
         .unwrap();
@@ -216,7 +216,7 @@ fn crash_during(phase: &str) {
         if !base.join("ready").exists() {
             continue;
         }
-        let c = backproof_core::db::open(&base.join("app/history.sqlite")).unwrap();
+        let c = hale_core::db::open(&base.join("app/history.sqlite")).unwrap();
         let now: Option<String> = c.query_row("SELECT phase FROM jobs ORDER BY id DESC LIMIT 1", [], |r| r.get(0)).unwrap();
         if now.as_deref() == Some(phase) {
             std::thread::sleep(std::time::Duration::from_millis(400));
@@ -227,7 +227,7 @@ fn crash_during(phase: &str) {
     child.wait().unwrap();
 
     let drives = std::sync::Arc::new(FakeDrives::default());
-    let keys = std::sync::Arc::new(backproof_core::secrets::InMemory::default());
+    let keys = std::sync::Arc::new(hale_core::secrets::InMemory::default());
     keys.set(&std::fs::read_to_string(base.join("key")).unwrap()).unwrap();
     let e = engine_at(&base.join("app"), &drives, keys.clone(), &Default::default());
     let w = World { tmp, base: base.clone(), drives, keys, battery: Default::default(), engine: e };
@@ -278,9 +278,9 @@ fn using_the_window_while_work_runs_never_breaks_the_work() {
             std::thread::spawn(move || {
                 let mut errors = vec![];
                 while !stop.load(Ordering::SeqCst) {
-                    let settings = backproof_core::api::dispatch(&e, "settings", &json!({})).unwrap();
+                    let settings = hale_core::api::dispatch(&e, "settings", &json!({})).unwrap();
                     for (cmd, args) in [("save_settings", settings), ("rename_place", json!({"id": 1, "name": format!("Photos {n}")})), ("overview", json!({}))] {
-                        if let Err(x) = backproof_core::api::dispatch(&e, cmd, &args) {
+                        if let Err(x) = hale_core::api::dispatch(&e, cmd, &args) {
                             errors.push(x.msg);
                         }
                     }

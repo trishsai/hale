@@ -152,7 +152,7 @@ pub fn run(run: &mut Run, p: &Place) -> Result<(String, String, Value)> {
                 kind: "cleanup",
                 place: Some(p.id),
                 job: Some(run.job),
-                msg: "The temporary copies from a restore test could not be removed yet. Backproof will try again when it next starts.".into(),
+                msg: "The temporary copies from a restore test could not be removed yet. Hale will try again when it next starts.".into(),
                 ..Default::default()
             },
         )?;
