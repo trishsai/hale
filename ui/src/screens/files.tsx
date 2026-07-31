@@ -91,6 +91,8 @@ function List({ picked, setPicked, many }: { picked: Set<number>; setPicked: (s:
   const [pages, setPages] = useState<Map<number, FileRow[]>>(new Map());
   const [at, setAt] = useState(-1);
   const anchor = useRef(-1);
+  // A key pressed before the rows arrive is kept, not dropped.
+  const wanted = useRef<number | null>(null);
   const asked = useRef(new Map<string, true>());
   const key = `${view.source}|${view.filter}|${view.query}`;
   const now = useRef(key);
@@ -115,6 +117,7 @@ function List({ picked, setPicked, many }: { picked: Set<number>; setPicked: (s:
     setPages(new Map());
     setTotal(null);
     setAt(-1);
+    wanted.current = null;
     box.current?.scrollTo(0, 0);
   }, [key]);
   useLayoutEffect(() => {
@@ -130,9 +133,11 @@ function List({ picked, setPicked, many }: { picked: Set<number>; setPicked: (s:
 
   const row = (i: number) => pages.get(Math.floor(i / PAGE))?.[i % PAGE];
   const move = (i: number, extend = false) => {
-    if (total === null || total === 0) return;
+    if (total === null) wanted.current = Math.max(0, i);
+    if (!total) return;
     i = Math.max(0, Math.min(total - 1, i));
     const r = row(i);
+    wanted.current = r ? null : i;
     setAt(i);
     const el = box.current!;
     if (i * ROW < el.scrollTop) el.scrollTop = i * ROW;
@@ -148,6 +153,9 @@ function List({ picked, setPicked, many }: { picked: Set<number>; setPicked: (s:
     }
     openFile.value = r.id;
   };
+  useEffect(() => {
+    if (wanted.current !== null && total !== null) move(wanted.current);
+  }, [total, pages]);
   const everything = async () => {
     const s = new Set<number>();
     for (let offset = 0; offset < (total ?? 0); offset += 500) {
@@ -159,7 +167,8 @@ function List({ picked, setPicked, many }: { picked: Set<number>; setPicked: (s:
   };
   const keys = (e: KeyboardEvent) => {
     const page = Math.max(1, Math.floor(height / ROW) - 1);
-    const to = { ArrowDown: at + 1, ArrowUp: at - 1, PageDown: at + page, PageUp: at - page, Home: 0, End: (total ?? 1) - 1 }[e.key];
+    const from = wanted.current ?? at;
+    const to = { ArrowDown: from + 1, ArrowUp: from - 1, PageDown: from + page, PageUp: from - page, Home: 0, End: (total ?? 1) - 1 }[e.key];
     if (to !== undefined) {
       e.preventDefault();
       move(to, e.shiftKey);

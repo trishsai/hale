@@ -191,11 +191,14 @@ test("unplugging the drive changes what is offered, not what is known", async ()
 });
 
 test("works from the keyboard", async () => {
+  // Keys pressed before the list has loaded still count.
+  await page.route("**/api/files", async (r) => { await new Promise((ok) => setTimeout(ok, 700)); await r.continue(); });
   await page.keyboard.press("ControlOrMeta+f");
   await expect(page.getByLabel("Search files by name or folder")).toBeFocused();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowDown");
   await expect(page.locator(".detail h2")).toBeVisible();
+  await page.unroute("**/api/files");
   await page.keyboard.press("Escape");
   await expect(page.locator(".detail")).toBeHidden();
   await page.keyboard.press("ControlOrMeta+1");
