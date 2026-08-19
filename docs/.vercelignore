@@ -1,0 +1,6 @@
+# Only the landing page goes online: vercel deploy docs --prod
+*.md
+._*
+images/*
+!images/overview.png
+!images/overview-dark.png

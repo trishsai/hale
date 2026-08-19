@@ -45,7 +45,7 @@ These show the packaged Mac app with made-up files, one of them damaged on purpo
 
 ## Install
 
-There is no signed download yet. Build it yourself (below), or take the installers from the [latest CI run](../../actions/workflows/ci.yml).
+Download an installer from the [latest release](https://github.com/trishsai/hale/releases/latest), or build it yourself (below). The installers are not signed, so both systems warn at first launch. Each one comes with a SHA-256 checksum.
 
 - **Mac** (13.3 or later): open the DMG and drag Hale to Applications. Because the app is not notarized, macOS blocks the first launch. Allow it in System Settings → Privacy & Security.
 - **Windows** (10 or 11, 64-bit): run the installer. SmartScreen will warn that the publisher is unknown. The app needs Microsoft's WebView2, which Windows 11 includes. If it is missing, the installer downloads it from Microsoft; after that, Hale works offline.
