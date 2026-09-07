@@ -19,6 +19,7 @@ jobs:
   build:
     needs: draft
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { os: macos-15, target: aarch64-apple-darwin, bundles: "app,dmg" }
@@ -58,7 +59,11 @@ jobs:
       - name: Attach with checksums
         run: |
           mkdir out && cp target/release/bundle/{dmg,nsis}/*.{dmg,exe} out/ 2>/dev/null || true
-          cd out && for f in *; do shasum -a 256 "$f" > "$f.sha256"; done && ls -l
+          # Macs have shasum, the Windows machines have sha256sum.
+          sum="shasum -a 256"; command -v shasum > /dev/null || sum=sha256sum
+          cd out
+          for f in *; do $sum "$f" > "$f.sha256"; test -s "$f.sha256"; done
+          ls -l
           gh release upload "$GITHUB_REF_NAME" * --clobber --repo "$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ github.token }}

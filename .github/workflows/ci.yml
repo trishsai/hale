@@ -80,16 +80,44 @@ jobs:
           if ($p.ExitCode -ne 0) { throw "self-test failed" }
           $env:HALE_DATA_DIR = "$env:RUNNER_TEMP\data"
           $p = Start-Process $exe -PassThru
-          Start-Sleep 20
-          $p.Refresh()
-          if ($p.HasExited) { throw "the app closed by itself with code $($p.ExitCode)" }
-          "Window title: '$($p.MainWindowTitle)'"
-          if ($p.MainWindowTitle -ne "Hale") { throw "no window appeared" }
+          # The app also owns a hidden helper window, so look at every window rather than the "main" one Windows guesses.
+          Add-Type -TypeDefinition @"
+          using System; using System.Collections.Generic; using System.Runtime.InteropServices; using System.Text;
+          public static class Win {
+            delegate bool Each(IntPtr h, IntPtr l);
+            [StructLayout(LayoutKind.Sequential)] struct Rect { public int L, T, R, B; }
+            [DllImport("user32.dll")] static extern bool EnumWindows(Each f, IntPtr l);
+            [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+            [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+            [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out Rect r);
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+            public static List<string> Of(uint want) {
+              var all = new List<string>();
+              EnumWindows((h, l) => {
+                uint pid; GetWindowThreadProcessId(h, out pid);
+                if (pid != want || !IsWindowVisible(h)) return true;
+                var s = new StringBuilder(256); GetWindowText(h, s, 256); Rect r; GetWindowRect(h, out r);
+                all.Add(s + "|" + (r.R - r.L) + "|" + (r.B - r.T)); return true;
+              }, IntPtr.Zero);
+              return all;
+            }
+          }
+          "@
+          $clock = [Diagnostics.Stopwatch]::StartNew(); $found = $false
+          while (-not $found -and -not $p.HasExited -and $clock.Elapsed.TotalSeconds -lt 90) {
+            Start-Sleep -Milliseconds 500
+            $windows = [Win]::Of($p.Id)
+            $found = [bool]($windows | Where-Object { $t, $w, $h = $_ -split "\|"; $t -eq "Hale" -and [int]$w -ge 640 -and [int]$h -ge 500 })
+          }
+          "Window found: $found after $([int]$clock.Elapsed.TotalSeconds) s. Visible windows (title|width|height): $($windows -join ', ')"
+          Start-Sleep 15 # time for the page inside it to draw
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
           $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
           $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height
           [System.Drawing.Graphics]::FromImage($i).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
           $i.Save("$env:RUNNER_TEMP\windows-window.png")
+          if ($p.HasExited) { throw "the app closed by itself with code $($p.ExitCode)" }
+          if (-not $found) { throw "no window appeared" }
           Stop-Process $p
           Start-Process "$env:LOCALAPPDATA/Hale/uninstall.exe" -ArgumentList "/S" -Wait
       - uses: actions/upload-artifact@v7
