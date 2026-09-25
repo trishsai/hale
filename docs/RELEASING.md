@@ -7,7 +7,11 @@
 5. The **Release** workflow builds the installers for Apple silicon, Intel and Windows, runs each program's self-test, and attaches them with SHA-256 checksums to a **draft** release.
 6. Install each one by hand, open it, protect a small folder, and run a restore test. Then publish the draft.
 
-The release workflow has not been run yet. Treat the first release as its test.
+If the Mac disk image step fails with "Resource busy", GitHub's machine could not eject a temporary image. Rerun the failed job: `gh run rerun <id> --failed`.
+
+## The website
+
+`docs/index.html` is served at https://hale-backup.vercel.app. Publish a change with `vercel deploy docs --prod --project hale-backup`.
 
 ## Updating Restic
 

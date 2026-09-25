@@ -8,7 +8,7 @@ Hale is a desktop app for Mac and Windows that answers that question with eviden
 
 ![The first screen: if Macintosh HD failed today, you could get back 433 of 435 files](docs/images/overview.png)
 
-> **Status: early (0.1).** The Mac app has been built and tested on one Apple silicon Mac. The Windows app has only run on GitHub's Windows machines: the engine tests pass there, and the installed app passes its self-test and [opens its window](docs/images/windows-first-launch.png). Nobody has used it by hand on Windows yet. Neither is signed. See [Limitations](#limitations).
+> **Status: early (0.1).** The Mac app has been built and tested on one Apple silicon Mac. The Intel Mac app has only been tested on GitHub's Macs. The Windows app has only run on GitHub's Windows machines: the engine tests pass there, and the installed app passes its self-test and [opens its window](docs/images/windows-first-launch.png). Nobody has used either of those by hand yet. None of them is signed. See [Limitations](#limitations).
 
 ## Three different claims
 
