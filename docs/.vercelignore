@@ -4,3 +4,4 @@
 images/*
 !images/overview.png
 !images/overview-dark.png
+!images/overview*.webp

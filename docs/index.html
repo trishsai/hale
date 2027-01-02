@@ -85,8 +85,10 @@ footer { margin-top: clamp(56px, 9vw, 104px); padding-block: 24px 48px; border-t
     <figure>
       <div class="bay">
         <picture>
+          <source type="image/webp" media="(prefers-color-scheme: dark)" srcset="images/overview-dark-1120.webp 1120w, images/overview-dark-2240.webp 2240w" sizes="(min-width: 1080px) 936px, 86vw">
           <source srcset="images/overview-dark.png" media="(prefers-color-scheme: dark)">
-          <img src="images/overview.png" width="2240" height="1560" alt="Hale’s first screen. It says: If Macintosh HD failed today, you could get back 433 of 435 files. Below, it lists a damaged copy, a file with no good copy, a missing original, and the last restore test.">
+          <source type="image/webp" srcset="images/overview-1120.webp 1120w, images/overview-2240.webp 2240w" sizes="(min-width: 1080px) 936px, 86vw">
+          <img src="images/overview.png" width="2240" height="1560" fetchpriority="high" alt="Hale’s first screen. It says: If Macintosh HD failed today, you could get back 433 of 435 files. Below, it lists a damaged copy, a file with no good copy, a missing original, and the last restore test.">
         </picture>
       </div>
       <figcaption>The Mac app with made-up files. One copy was damaged on purpose. Two partitions of one external drive are shown as the single drive they are.</figcaption>
